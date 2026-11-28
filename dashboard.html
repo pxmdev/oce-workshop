@@ -392,6 +392,11 @@
     .tabs { overflow-x: auto; }
     .tab { white-space: nowrap; }
   }
+  .gate { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+  .gate input { font: inherit; padding: 9px 12px; border: 1px solid var(--fta-border); border-radius: 6px; min-width: 260px; }
+  .gate button { font: inherit; font-weight: 600; padding: 9px 18px; border: 0; border-radius: 6px; background: var(--fta-navy); color: var(--fta-white); cursor: pointer; }
+  .gate button:disabled { opacity: 0.6; }
+  .gate-error { color: var(--fta-danger); min-height: 1.5em; margin-top: 10px; }
 </style>
 </head>
 <body>
@@ -439,20 +444,21 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script>
-  const SUPABASE_URL = 'https://bbecyvxclqvfybyzfuce.supabase.co';
-  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJiZWN5dnhjbHF2ZnlieXpmdWNlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY4MDA0MTMsImV4cCI6MjA5MjM3NjQxM30.6yuUrrt9y74XxeOKkC6aXs8ECDX-XKo_Pb9OqXCrU4s';
+  const SUPABASE_URL = 'https://fhtqkgvwalftyouywopn.supabase.co';
+  const SUPABASE_ANON_KEY = 'sb_publishable_zoD9IDSJIIVcO225ICs4pA_umR-dFHH';
   const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
   // Session keys MUST match survey.html
   const SESSION_LABELS = {
-    ttp_overview:           'TTP Background & Program Overview',
-    trams:                  'TrAMS Training',
-    period_of_availability: 'Period of Availability for FTA Awards',
-    echo:                   'ECHO User Training',
-    procurement_fta:        'FTA Procurement Training',
-    procurement_nrtap:      'NRTAP Procurement Pro Training',
-    nepa:                   'NEPA Requirements',
-    disposition:            'Facilitated Discussion: Disposition'
+    ttp_overview:   'TTP Background & Program Overview',
+    trams:          'TrAMS Training: FFRs and MPRs',
+    award_closeout: 'Award Management: Closeout Schedule',
+    echo:           'ECHO User Training',
+    nrtap:          'National RTAP Tribal Transit Resources',
+    ta_program:     'TTP Technical Assistance Program Overview',
+    ta_topics:      'Key TTP Technical Assistance Topics',
+    nepa:           'Introduction to NEPA Requirements',
+    breakouts:      'Regional TTP Liaison Breakouts'
   };
 
   const Q2_LABELS = {
@@ -504,24 +510,63 @@
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
+  // ── Passcode + fetch ──
+  // Responses are only returned to someone who knows the passcode (checked by the database).
+  const STORE_KEY = 'ttp_dec2026_passcode';
+  let passcode = '';
+  try { passcode = sessionStorage.getItem(STORE_KEY) || ''; } catch (e) {}
+  let refreshTimer = null;
+
+  function startRefresh() {
+    if (!refreshTimer) refreshTimer = setInterval(fetchAndRender, REFRESH_MS);
+  }
+
+  function showGate(message) {
+    clearInterval(refreshTimer);
+    refreshTimer = null;
+    document.getElementById('last-updated').textContent = '—';
+    content.innerHTML = `
+      <div class="empty-state">
+        <h3>Enter the dashboard passcode</h3>
+        <form class="gate" id="gate-form">
+          <input type="password" id="gate-input" aria-label="Dashboard passcode" autocomplete="current-password" required>
+          <button type="submit">View results</button>
+        </form>
+        <p class="gate-error" role="alert">${escapeHtml(message || '')}</p>
+      </div>`;
+    document.getElementById('gate-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      e.target.querySelector('button').disabled = true;
+      passcode = document.getElementById('gate-input').value.trim();
+      fetchAndRender();
+    });
+  }
+
   // ── Fetch + render ──
   async function fetchAndRender() {
     try {
-      const { data, error } = await sb
-        .from('ttp_survey_responses')
-        .select('*')
-        .order('created_at', { ascending: false });
+      const { data, error } = await sb.rpc('get_ttp_dec2026_responses', { p_passcode: passcode });
       if (error) throw error;
+      try { sessionStorage.setItem(STORE_KEY, passcode); } catch (e) {}
       render(data || []);
       document.getElementById('last-updated').textContent =
         new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      startRefresh();
     } catch (err) {
       console.error('Dashboard fetch failed:', err);
+      if (/invalid passcode/i.test(err.message || '')) {
+        passcode = '';
+        try { sessionStorage.removeItem(STORE_KEY); } catch (e) {}
+        showGate('Wrong passcode. Try again.');
+        return;
+      }
       content.innerHTML = `
         <div class="empty-state">
           <h3>Couldn't load responses</h3>
           <p>${escapeHtml(err.message || 'Unknown error')}</p>
+          <p>Trying again in 30 seconds.</p>
         </div>`;
+      startRefresh();
     }
   }
 
@@ -553,7 +598,7 @@
     rows.forEach(r => {
       if (r.q3_session_ratings && typeof r.q3_session_ratings === 'object') {
         Object.entries(r.q3_session_ratings).forEach(([k, v]) => {
-          if (sessionAgg[k] && v != null && !isNaN(v)) {
+          if (sessionAgg[k] && typeof v === 'number' && v >= 1 && v <= 5) {
             sessionAgg[k].sum += v;
             sessionAgg[k].count += 1;
           }
@@ -807,8 +852,7 @@
   }
 
   // ── Kick off ──
-  fetchAndRender();
-  setInterval(fetchAndRender, REFRESH_MS);
+  if (passcode) fetchAndRender(); else showGate();
 </script>
 </body>
 </html>
