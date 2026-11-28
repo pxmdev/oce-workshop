@@ -595,6 +595,12 @@
   .day-toggle button, .live-clock { white-space: nowrap; }
   .header-right { flex-shrink: 0; }
 
+  /* Narrower laptops: give the subtitle its own line so it never wraps mid-phrase */
+  @media (max-width: 1360px) {
+    .header h1 { line-height: 1.25; }
+    .header h1 span { display: block; margin: 0; font-size: 12px; }
+  }
+
   /* Phones: stack the page and let it scroll */
   @media (max-width: 820px) {
     html, body { overflow: auto; height: auto; }
