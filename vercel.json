@@ -2,5 +2,9 @@
   "framework": null,
   "buildCommand": null,
   "installCommand": null,
-  "outputDirectory": "."
+  "outputDirectory": ".",
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/", "destination": "/region10-dec2026/agenda", "permanent": false }
+  ]
 }
