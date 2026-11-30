@@ -466,6 +466,12 @@
     success_stories: 'Tribal Transit Success Stories'
   };
 
+  const TENURE_LABELS = {
+    '0_2':   '0–2 years',
+    '3_10':  '3–10 years',
+    over_10: 'More than 10 years'
+  };
+
   const Q4_LABELS = {
     virtual:       'Virtual',
     in_person:     'In-person',
@@ -666,6 +672,8 @@
         </div>
       </div>
 
+      ${renderTenure(rows)}
+
       ${renderSessionRatings(sessionAvgs)}
 
       <div class="grid-2">
@@ -681,6 +689,22 @@
     `;
 
     wireTabs();
+  }
+
+  function renderTenure(rows) {
+    const entries = Object.entries(TENURE_LABELS)
+      .map(([k, label]) => [label, rows.filter(r => r.years_in_tribal_transit === k).length]);
+    entries.push(['Not answered', rows.filter(r => !r.years_in_tribal_transit).length]);
+    const max = Math.max(1, ...entries.map(([, c]) => c));
+    const bars = entries.map(([label, c]) => `
+        <div class="bar-row">
+          <div class="bar-label">${escapeHtml(label)}</div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:${(c / max) * 100}%;${c ? '' : 'min-width:0;'}"></div>
+            <div class="bar-value">${c}</div>
+          </div>
+        </div>`).join('');
+    return `<div class="panel"><h2>Time in Tribal Transit</h2>${bars}</div>`;
   }
 
   function renderSessionRatings(sessionAvgs) {

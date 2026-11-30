@@ -425,6 +425,14 @@
           <label class="question-label" for="f-role">Role / Title</label>
           <input type="text" id="f-role" maxlength="200" name="role" placeholder="e.g., Transit Coordinator" autocomplete="organization-title">
         </div>
+        <div class="question">
+          <label class="question-label" id="tenure-label">How long have you worked in tribal transit?</label>
+          <div class="pill-group" id="tenure-pills" role="group" aria-labelledby="tenure-label">
+            <button type="button" class="pill" data-value="0_2" aria-pressed="false">0–2 years</button>
+            <button type="button" class="pill" data-value="3_10" aria-pressed="false">3–10 years</button>
+            <button type="button" class="pill" data-value="over_10" aria-pressed="false">More than 10 years</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -575,6 +583,7 @@
 
   // ── State ──
   const state = {
+    tenure: null,
     q1: null,
     q2: null,
     q3: {},
@@ -659,6 +668,17 @@
     q4List.appendChild(label);
   });
 
+  // ── Years in tribal transit pills ──
+  document.querySelectorAll('#tenure-pills .pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      document.querySelectorAll('#tenure-pills .pill').forEach(p => {
+        p.classList.toggle('selected', p === pill);
+        p.setAttribute('aria-pressed', String(p === pill));
+      });
+      state.tenure = pill.dataset.value;
+    });
+  });
+
   // ── Q5 pills ──
   document.querySelectorAll('#q5-pills .pill').forEach(pill => {
     pill.addEventListener('click', () => {
@@ -719,6 +739,7 @@
       name:            document.getElementById('f-name').value.trim() || null,
       tribe_org:       document.getElementById('f-tribe').value.trim() || null,
       role:            document.getElementById('f-role').value.trim() || null,
+      years_in_tribal_transit: state.tenure,
       q1_overall:      state.q1,
       q2_most_valuable: state.q2,
       q3_session_ratings: Object.keys(state.q3).length ? state.q3 : null,
