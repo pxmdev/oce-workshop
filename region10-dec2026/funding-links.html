@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Other FTA Funding Opportunities for Tribes — Link Reference</title>
+<title>Workshop Resource Links — FTA FY 2026 TTP Workshop, Region 10</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 
@@ -210,6 +210,72 @@
     color: var(--purple);
   }
 
+  .tag-training {
+    background: var(--brand-soft);
+    color: var(--brand);
+  }
+
+  .tag-video {
+    background: #FEF2F2;
+    color: var(--danger);
+  }
+
+  .tag-tool {
+    background: #ECFDF5;
+    color: var(--success);
+  }
+
+  .tag-pdf {
+    background: var(--bg-tertiary);
+    color: var(--text-secondary);
+  }
+
+  /* ── NAVIGATION + PARTS ── */
+  html { scroll-behavior: smooth; }
+
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: -12px 0 8px;
+  }
+
+  .jump a {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--brand);
+    text-decoration: none;
+    padding: 6px 12px;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-primary);
+    border-radius: 999px;
+    transition: border-color 0.15s, background 0.15s;
+  }
+
+  .jump a:hover {
+    border-color: var(--brand);
+    background: var(--brand-soft);
+  }
+
+  .part-heading {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    color: var(--text-primary);
+    margin: 44px 0 6px;
+    scroll-margin-top: 16px;
+  }
+
+  .part-sub {
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    line-height: 1.55;
+    max-width: 680px;
+    margin-bottom: 4px;
+  }
+
+  .section-header { scroll-margin-top: 16px; }
+
   .link-desc {
     font-size: 13.5px;
     color: var(--text-primary);
@@ -286,6 +352,12 @@
     .link-header { flex-direction: column; gap: 8px; }
     .footer-bar { flex-direction: column; gap: 4px; text-align: center; padding: 10px 20px; }
   }
+
+  @media print {
+    .jump { display: none; }
+    .link-card { break-inside: avoid; }
+    .section-header, .part-heading { break-after: avoid; }
+  }
 </style>
 </head>
 <body>
@@ -295,12 +367,26 @@
     <div class="header-logo"></div>
     <h1>FTA FY 2026 Tribal Transit Program Workshop<span>Federal Transit Administration · Region 10</span></h1>
   </div>
-  <div class="header-meta">Presentation Links · Slides 12–13</div>
+  <div class="header-meta">Resource Links</div>
 </div>
 
 <main class="content">
-  <h1 class="page-heading">Other FTA Funding Opportunities for Tribes</h1>
+  <h1 class="page-heading">Workshop Resource Links</h1>
   <p class="page-subtitle">
+    Funding programs from the presentation, plus the technical assistance resources shared with Tribes under the FY 2026 Tribal Transit Program, grouped by topic.
+  </p>
+
+  <nav class="jump" aria-label="Jump to a section">
+    <a href="#funding">Funding Programs</a>
+    <a href="#trams">TrAMS</a>
+    <a href="#safety">Safety Training</a>
+    <a href="#drug-alcohol">Drug &amp; Alcohol</a>
+    <a href="#toolkit">Tribal Transit Toolkit</a>
+  </nav>
+
+  <!-- PART 1: FUNDING -->
+  <h2 class="part-heading" id="funding">Other FTA Funding Opportunities for Tribes</h2>
+  <p class="part-sub">
     Hyperlinks referenced on Slides 12 and 13 of the FTA TTP Presentation (12.02.2026), with a concise description of each program and the governing section of U.S. Code.
   </p>
 
@@ -383,6 +469,127 @@
       FTA's consolidated landing page for <strong>tribal-eligible funding programs</strong>. Aggregates active NOFOs, eligibility guidance, application timelines, and links to related discretionary opportunities beyond the Tribal Transit Program — including emergency relief, planning assistance, and cross-cutting competitive grants. The <code>#anchor2</code> deep-links to the "Other Funding" section of that page.
     </p>
     <a href="https://www.transit.dot.gov/funding/tribal-entities#anchor2" class="link-url" target="_blank" rel="noopener">transit.dot.gov/funding/tribal-entities#anchor2</a>
+  </div>
+
+  <!-- PART 2: TECHNICAL ASSISTANCE RESOURCES -->
+  <h2 class="part-heading">Technical Assistance Resources</h2>
+  <p class="part-sub">
+    Training, tools, and toolkits shared with Tribes under the FY 2026 Tribal Transit Program.
+  </p>
+
+  <!-- TRAMS -->
+  <div class="section-header" id="trams">
+    <span class="section-number">TRAMS</span>
+    <span class="section-title">Grant Management &amp; Reporting</span>
+  </div>
+
+  <div class="link-card">
+    <div class="link-header">
+      <div class="link-title">TrAMS Training Resources</div>
+      <span class="link-tag tag-training">Training</span>
+    </div>
+    <p class="link-desc">
+      FTA's page for the <strong>Transit Award Management System (TrAMS)</strong>, the web-based system where recipients apply for FTA funds and manage their awards. The training section covers <strong>user roles and user management, application development, budget revisions, and closeout amendments</strong>, plus a Help Center with quick links.
+    </p>
+    <a href="https://www.transit.dot.gov/funding/grantee-resources/teamtrams/transit-award-management-system-trams" class="link-url" target="_blank" rel="noopener">transit.dot.gov/funding/grantee-resources/teamtrams/transit-award-management-system-trams</a>
+  </div>
+
+  <div class="link-card">
+    <div class="link-header">
+      <div class="link-title">TrAMS Beginner Training</div>
+      <span class="link-tag tag-video">Video</span>
+    </div>
+    <p class="link-desc">
+      Beginner-level video training for new TrAMS users.
+    </p>
+    <a href="https://www.youtube.com/watch?v=hTh4L3MmNqI" class="link-url" target="_blank" rel="noopener">youtube.com/watch?v=hTh4L3MmNqI</a>
+  </div>
+
+  <div class="link-card">
+    <div class="link-header">
+      <div class="link-title">
+        TrAMS Federal Financial Report Video Guide
+        <span class="usc">FFR</span>
+      </div>
+      <span class="link-tag tag-video">Video</span>
+    </div>
+    <p class="link-desc">
+      Video guide to completing the <strong>Federal Financial Report (FFR)</strong> in TrAMS.
+    </p>
+    <a href="https://www.youtube.com/watch?v=LtUwKrmLNLo" class="link-url" target="_blank" rel="noopener">youtube.com/watch?v=LtUwKrmLNLo</a>
+  </div>
+
+  <!-- SAFETY TRAINING -->
+  <div class="section-header" id="safety">
+    <span class="section-number">SAFETY</span>
+    <span class="section-title">Safety Training</span>
+  </div>
+
+  <div class="link-card">
+    <div class="link-header">
+      <div class="link-title">FTA Safety Training</div>
+      <span class="link-tag tag-training">Training</span>
+    </div>
+    <p class="link-desc">
+      FTA's page on <strong>safety training</strong> for transit agencies.
+    </p>
+    <a href="https://www.transit.dot.gov/regulations-and-guidance/safety/safety-training" class="link-url" target="_blank" rel="noopener">transit.dot.gov/regulations-and-guidance/safety/safety-training</a>
+  </div>
+
+  <div class="link-card">
+    <div class="link-header">
+      <div class="link-title">De-Escalation Training Resource Directory</div>
+      <span class="link-tag tag-hub">Directory</span>
+    </div>
+    <p class="link-desc">
+      FTA's directory of <strong>de-escalation training resources</strong>.
+    </p>
+    <a href="https://www.transit.dot.gov/de-escalation-training#BTP" class="link-url" target="_blank" rel="noopener">transit.dot.gov/de-escalation-training</a>
+  </div>
+
+  <div class="link-card">
+    <div class="link-header">
+      <div class="link-title">FY 2027 Transit Training Schedule</div>
+      <span class="link-tag tag-pdf">PDF</span>
+    </div>
+    <p class="link-desc">
+      Transit safety training schedule for FY 2027, <strong>version dated August 31, 2026</strong>. A newer version may be posted later, so check the FTA Safety Training page above for updates.
+    </p>
+    <a href="https://www.transportation.gov/sites/dot.gov/files/2026-09/TSI%20FY-27%20Transit%20Training%20Schedule%20v.1_083126-508.pdf" class="link-url" target="_blank" rel="noopener">transportation.gov/sites/dot.gov/files/2026-09/TSI FY-27 Transit Training Schedule v.1_083126-508.pdf</a>
+  </div>
+
+  <!-- DRUG & ALCOHOL -->
+  <div class="section-header" id="drug-alcohol">
+    <span class="section-number">D&amp;A</span>
+    <span class="section-title">Drug &amp; Alcohol Program</span>
+  </div>
+
+  <div class="link-card">
+    <div class="link-header">
+      <div class="link-title">Drug &amp; Alcohol Policy Builder</div>
+      <span class="link-tag tag-tool">Tool</span>
+    </div>
+    <p class="link-desc">
+      Online tool from FTA for <strong>building a drug and alcohol policy</strong>.
+    </p>
+    <a href="https://transit-safety.fta.dot.gov/DrugAndAlcohol/Tools/PolicyBuilder/CreatePolicy.aspx" class="link-url" target="_blank" rel="noopener">transit-safety.fta.dot.gov/DrugAndAlcohol/Tools/PolicyBuilder/CreatePolicy.aspx</a>
+  </div>
+
+  <!-- NATIONAL RTAP -->
+  <div class="section-header" id="toolkit">
+    <span class="section-number">RTAP</span>
+    <span class="section-title">Tribal Transit Management</span>
+  </div>
+
+  <div class="link-card">
+    <div class="link-header">
+      <div class="link-title">Tribal Transit Manager’s Toolkit</div>
+      <span class="link-tag tag-training">Toolkit</span>
+    </div>
+    <p class="link-desc">
+      The Tribal Transit section of the <strong>National RTAP Transit Manager’s Toolkit</strong>. RTAP is the Rural Transit Assistance Program.
+    </p>
+    <a href="https://www.nationalrtap.org/Toolkits/Transit-Managers-Toolkit/Tribal-Transit/Welcome" class="link-url" target="_blank" rel="noopener">nationalrtap.org/Toolkits/Transit-Managers-Toolkit/Tribal-Transit/Welcome</a>
   </div>
 </main>
 
