@@ -615,6 +615,107 @@
     .timer-panel { padding: 24px 16px; }
     .footer-bar { flex-direction: column; gap: 4px; text-align: center; }
   }
+
+  /* ── LIVE EDITING ── */
+  .footer-mid { display: flex; align-items: center; gap: 14px; }
+  .sync { display: inline-flex; align-items: center; gap: 6px; }
+  .sync .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); display: inline-block; }
+  .sync.live .dot { background: #34D399; }
+  .sync.warn .dot { background: #FBBF24; }
+  .sync.edit .dot { background: #60A5FA; }
+  .edit-link {
+    font: inherit; letter-spacing: 0.4px; color: var(--muted); background: none;
+    border: 1px solid rgba(255,255,255,0.18); border-radius: 4px; padding: 2px 8px; cursor: pointer;
+  }
+  .edit-link:hover, .edit-link:focus-visible { color: var(--white); border-color: rgba(255,255,255,0.5); }
+  .edit-link[disabled] { opacity: 0.4; cursor: default; }
+
+  .ed-bar {
+    position: sticky; top: 0; z-index: 5;
+    background: var(--brand-soft); border: 1.5px solid var(--mid-green); border-radius: 10px;
+    padding: 10px 14px; margin-bottom: 12px;
+    box-shadow: 0 2px 10px rgba(16,24,40,0.08);
+  }
+  .ed-bar-title { font-size: 13px; font-weight: 700; color: var(--forest); }
+  .ed-bar-hint { font-size: 11px; color: var(--text-secondary); margin: 2px 0 8px; line-height: 1.4; }
+  .ed-bar-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ed-btn {
+    font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 600; cursor: pointer;
+    background: var(--white); color: var(--forest); border: 1px solid var(--border-secondary);
+    border-radius: 6px; padding: 7px 14px;
+  }
+  .ed-btn:hover { background: var(--bg-tertiary); }
+  .ed-btn.primary { background: var(--mid-green); border-color: var(--mid-green); color: var(--white); }
+  .ed-btn.primary:hover { background: var(--brand-dark); }
+  .ed-btn.danger { color: var(--danger); border-color: rgba(220,38,38,0.4); }
+  .ed-btn.armed { background: var(--danger); color: var(--white); border-color: var(--danger); }
+  .ed-btn[disabled] { opacity: 0.5; cursor: default; }
+  .ed-msg { font-size: 12px; margin-top: 8px; line-height: 1.4; display: none; }
+  .ed-msg.show { display: block; }
+  .ed-msg.err { color: var(--danger); font-weight: 600; }
+  .ed-msg.warn { color: #92400E; font-weight: 600; }
+  .ed-msg.ok { color: var(--success); font-weight: 600; }
+  .ed-msg .ed-btn { margin: 6px 6px 0 0; }
+
+  .ed-row {
+    display: grid; gap: 6px; padding: 8px 10px; margin-bottom: 8px;
+    border: 1px solid var(--border-primary); border-left: 4px solid var(--border-secondary);
+    border-radius: 8px; background: var(--bg-secondary);
+  }
+  .ed-row.t-session { border-left-color: var(--mid-green); }
+  .ed-row.t-story { border-left-color: var(--story-purple); background: var(--story-bg); }
+  .ed-row.t-break { border-left-color: var(--break-amber); background: var(--break-bg); }
+  .ed-row.t-lunch { border-left-color: var(--lunch-rose); background: var(--lunch-bg); }
+  .ed-row.t-adjourn { border-left-color: var(--adjourn-slate); background: var(--adjourn-bg); }
+  .ed-line { display: grid; grid-template-columns: 110px 110px 120px 1fr; gap: 8px; align-items: end; }
+  .ed-row label {
+    display: flex; flex-direction: column; gap: 2px;
+    font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-secondary);
+  }
+  .ed-row input, .ed-row select {
+    font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 400; text-transform: none; letter-spacing: 0;
+    width: 100%; padding: 6px 8px; color: var(--forest); background: var(--white);
+    border: 1px solid var(--border-secondary); border-radius: 6px;
+  }
+  .ed-row input:focus, .ed-row select:focus { outline: 2px solid var(--brand); outline-offset: -1px; border-color: var(--brand); }
+  .ed-pair { display: grid; grid-template-columns: 3fr 2fr; gap: 8px; }
+  .ed-actions { display: flex; gap: 4px; justify-content: flex-end; }
+  .ed-actions button {
+    width: 32px; height: 32px; font-size: 14px; line-height: 1; cursor: pointer;
+    background: var(--white); color: var(--forest); border: 1px solid var(--border-secondary); border-radius: 6px;
+  }
+  .ed-actions button:hover:not([disabled]) { background: var(--bg-tertiary); }
+  .ed-actions button[disabled] { opacity: 0.3; cursor: default; }
+  .ed-actions button[data-act="del"]:hover:not([disabled]) { color: var(--danger); border-color: var(--danger); }
+  .ed-foot { display: flex; align-items: center; gap: 12px; margin: 4px 0 8px; font-size: 11px; color: var(--text-secondary); }
+
+  .modal { position: fixed; inset: 0; z-index: 50; background: rgba(16,24,40,0.6); display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .modal[hidden] { display: none; }
+  .modal-card { width: 100%; max-width: 380px; background: var(--white); border-radius: 12px; padding: 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.35); }
+  .modal-card h2 { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+  .modal-card p { font-size: 12px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 14px; }
+  .modal-card input {
+    width: 100%; font-family: 'DM Sans', sans-serif; font-size: 15px; padding: 9px 11px;
+    border: 1px solid var(--border-secondary); border-radius: 8px;
+  }
+  .modal-card input:focus { outline: 2px solid var(--brand); outline-offset: -1px; border-color: var(--brand); }
+  .modal-msg { min-height: 18px; margin-top: 8px; font-size: 12px; color: var(--danger); font-weight: 600; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 44px; transform: translateX(-50%); z-index: 40;
+    background: var(--panel-dark); color: var(--white); font-size: 13px; font-weight: 500;
+    padding: 10px 18px; border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    opacity: 0; pointer-events: none; transition: opacity 0.25s;
+  }
+  .toast.show { opacity: 1; }
+
+  @media (max-width: 820px) {
+    .footer-mid { flex-direction: column; gap: 4px; }
+    .ed-line { grid-template-columns: 1fr 1fr; }
+    .ed-pair { grid-template-columns: 1fr; }
+    .ed-actions { grid-column: 1 / -1; justify-content: flex-start; }
+  }
 </style>
 </head>
 <body>
@@ -686,12 +787,33 @@
 
   <div class="footer-bar">
     <span>U.S. Department of Transportation · Federal Transit Administration</span>
+    <span class="footer-mid">
+      <span class="sync" id="syncBox"><i class="dot"></i><span id="syncText">Agenda: loading…</span></span>
+      <button type="button" class="edit-link" id="btnEdit">Edit agenda</button>
+    </span>
     <span>FY 2026 Tribal Transit Program Workshop · Region 10</span>
   </div>
 </div>
 
+<!-- PASSCODE PROMPT (editing is passcode-protected; the passcode is checked by the server and never stored on this page) -->
+<div class="modal" id="pwModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="pwTitle">
+    <h2 id="pwTitle">Edit agenda</h2>
+    <p>Enter the edit passcode. Anything you save goes live for everyone viewing this page.</p>
+    <input type="password" id="pwInput" autocomplete="off" aria-label="Edit passcode" />
+    <div class="modal-msg" id="pwMsg" role="alert"></div>
+    <div class="modal-actions">
+      <button type="button" class="ed-btn" id="pwCancel">Cancel</button>
+      <button type="button" class="ed-btn primary" id="pwSubmit">Continue</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
 <script>
   // ── AGENDA DATA ──
+  // This is the BUILT-IN copy. The live agenda is loaded from the server (see LIVE AGENDA below);
+  // these arrays are what the page shows if the server can't be reached, and what "Restore original" resets to.
   const day1 = [
     { time: '8:00 am',  end: '8:15 am',  topic: 'Greetings from FTA Staff and Contractors', sub: 'Overview of Agenda', presenter: 'Susan Fletcher, FTA Region 10 · Janet Hernandez, TPM-12', type: 'session' },
     { time: '8:15 am',  end: '8:30 am',  topic: 'Introductions from Workshop Participants', sub: 'Name, Title, Tribal Affiliation · Time in Tribal Transit', presenter: 'All', type: 'session' },
@@ -718,14 +840,24 @@
     { time: '2:00 pm',  end: '',         topic: 'Adjourn Workshop', presenter: '', type: 'adjourn' },
   ];
 
+  const BUILTIN = { day1, day2 };
+  const clone = (o) => JSON.parse(JSON.stringify(o));
+  let live = clone(BUILTIN);      // what the page currently displays
+
   let currentDay = 1;
   let activeIndex = -1;
+  let activeKey = null;           // { day, topic, time } of the selected session, so it can be re-found after the agenda changes
   let timerInterval = null;
   let totalSeconds = 0;
   let remainingSeconds = 0;
   let isRunning = false;
 
-  function getAgenda() { return currentDay === 1 ? day1 : day2; }
+  function getAgenda() { return currentDay === 1 ? live.day1 : live.day2; }
+
+  // Escape everything that comes from the agenda before it goes into the page.
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
 
   function showDay(d) {
     currentDay = d;
@@ -734,9 +866,11 @@
       b.classList.toggle('active', i === d - 1);
     });
     renderAgenda();
+    if (editMode) document.getElementById('agendaPanel').scrollTop = 0;
   }
 
   function renderAgenda() {
+    if (editMode) { renderEditor(); return; }
     const panel = document.getElementById('agendaPanel');
     const agenda = getAgenda();
     const dateStr = currentDay === 1 ? 'Wednesday, December 2, 2026' : 'Thursday, December 3, 2026';
@@ -752,9 +886,9 @@
       if (i === activeIndex) rowClass += ' active';
 
       html += `<div class="${rowClass}" data-index="${i}" onclick="selectSession(${i})">
-        <div class="session-time">${s.time}</div>
-        <div class="session-topic">${s.topic}${s.sub ? `<span class="sub">${s.sub}</span>` : ''}</div>
-        <div class="session-presenter">${s.presenter}</div>
+        <div class="session-time">${esc(s.time)}</div>
+        <div class="session-topic">${esc(s.topic)}${s.sub ? `<span class="sub">${esc(s.sub)}</span>` : ''}</div>
+        <div class="session-presenter">${esc(s.presenter)}</div>
       </div>`;
     });
 
@@ -774,17 +908,9 @@
 
     document.getElementById('timerTopic').textContent = s.topic;
     document.getElementById('timerPresenter').textContent = s.presenter || '\u00A0';
+    activeKey = { day: currentDay, topic: s.topic, time: s.time };
 
-    // Show up next
-    const upBlock = document.getElementById('upNextBlock');
-    if (idx < agenda.length - 1) {
-      const next = agenda[idx + 1];
-      document.getElementById('upNextTopic').textContent = next.topic;
-      document.getElementById('upNextTime').textContent = next.time;
-      upBlock.style.display = '';
-    } else {
-      upBlock.style.display = 'none';
-    }
+    updateUpNext();
 
     // Auto-calculate duration if both time and end exist
     if (s.time && s.end) {
@@ -917,9 +1043,502 @@
   setInterval(updateClock, 1000);
   updateClock();
 
+  // ── UP NEXT / KEEPING THE SELECTION WHEN THE AGENDA CHANGES ──
+  function updateUpNext() {
+    const agenda = getAgenda();
+    const upBlock = document.getElementById('upNextBlock');
+    if (activeIndex >= 0 && activeIndex < agenda.length - 1) {
+      const next = agenda[activeIndex + 1];
+      document.getElementById('upNextTopic').textContent = next.topic;
+      document.getElementById('upNextTime').textContent = next.time;
+      upBlock.style.display = '';
+    } else {
+      upBlock.style.display = 'none';
+    }
+  }
+
+  // After the agenda is replaced (someone saved, or we loaded a newer copy), find the selected session again.
+  // The running timer is never touched here.
+  function restoreActive() {
+    const agenda = getAgenda();
+    let idx = -1;
+    if (activeKey && activeKey.day === currentDay) {
+      idx = agenda.findIndex((s) => s.topic === activeKey.topic && s.time === activeKey.time);
+      if (idx < 0) idx = agenda.findIndex((s) => s.topic === activeKey.topic);
+    }
+    activeIndex = idx;
+    updateUpNext();
+  }
+
+  // ── LIVE AGENDA (shared through the server) ──
+  // The agenda is stored in one row on the server. Everyone's page reads it (about every 30 seconds);
+  // writing needs the edit passcode, which is checked by the server on every save.
+  const SB_URL = 'https://fhtqkgvwalftyouywopn.supabase.co';
+  const SB_KEY = 'sb_publishable_zoD9IDSJIIVcO225ICs4pA_umR-dFHH';   // public, read-only key (same one the survey page uses)
+  const TYPES = ['session', 'story', 'break', 'lunch', 'adjourn'];
+  const TYPE_LABELS = { session: 'Session', story: 'Story', break: 'Break', lunch: 'Lunch', adjourn: 'Adjourn' };
+  const LIMITS = { time: 20, end: 20, topic: 200, sub: 300, presenter: 200, rows: 40 };
+  const POLL_MS = 30000;
+
+  let serverVersion = null;       // version of the copy on screen; null = still showing the built-in copy
+  let lastSync = null;
+  let syncMode = 'loading';       // loading | live | builtin | offline
+
+  async function sb(path, opts) {
+    opts = opts || {};
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 8000);
+    try {
+      const headers = { apikey: SB_KEY, Accept: 'application/json' };
+      if (opts.body) headers['Content-Type'] = 'application/json';
+      const res = await fetch(SB_URL + path, { method: opts.method || 'GET', body: opts.body, headers, cache: 'no-store', signal: ctl.signal });
+      let body = null;
+      try { body = await res.json(); } catch (e) { /* empty body */ }
+      if (!res.ok) {
+        const err = new Error((body && body.message) || ('HTTP ' + res.status));
+        err.status = res.status;
+        throw err;
+      }
+      return body;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  // Accept only well-formed agendas; anything else is ignored so a bad row can never break the page.
+  function normalizeAgenda(a) {
+    if (!a || typeof a !== 'object') return null;
+    const str = (v, n) => (typeof v === 'string' ? v : '').slice(0, n);
+    const out = {};
+    for (const k of ['day1', 'day2']) {
+      if (!Array.isArray(a[k]) || a[k].length === 0) return null;
+      out[k] = a[k].slice(0, LIMITS.rows).map((r) => {
+        r = r && typeof r === 'object' ? r : {};
+        const row = {
+          time: str(r.time, LIMITS.time),
+          end: str(r.end, LIMITS.end),
+          topic: str(r.topic, LIMITS.topic),
+          presenter: str(r.presenter, LIMITS.presenter),
+          type: TYPES.includes(r.type) ? r.type : 'session',
+        };
+        const sub = str(r.sub, LIMITS.sub);
+        if (sub) row.sub = sub;
+        return row;
+      });
+    }
+    return out;
+  }
+
+  function fmtPT(d) {
+    return d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Los_Angeles' }) + ' PT';
+  }
+
+  function renderSync() {
+    const box = document.getElementById('syncBox');
+    const text = document.getElementById('syncText');
+    let cls = 'sync', msg;
+    if (editMode) { cls += ' edit'; msg = saving ? 'Saving…' : 'Editing — not saved yet'; }
+    else if (syncMode === 'live') { cls += ' live'; msg = 'Agenda live · v' + serverVersion + ' · synced ' + fmtPT(lastSync); }
+    else if (syncMode === 'offline') { cls += ' warn'; msg = 'Can’t reach server — showing agenda from ' + fmtPT(lastSync); }
+    else if (syncMode === 'builtin') { cls += ' warn'; msg = 'Can’t reach server — showing built-in agenda'; }
+    else { msg = 'Agenda: loading…'; }
+    box.className = cls;
+    text.textContent = msg;
+    document.getElementById('btnEdit').disabled = editMode;
+  }
+
+  function toast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => t.classList.remove('show'), 3500);
+  }
+
+  async function loadAgenda(force) {
+    try {
+      const rows = await sb('/rest/v1/ttp_agenda_dec2026?id=eq.1&select=agenda,version');
+      const row = Array.isArray(rows) ? rows[0] : null;
+      const data = row && normalizeAgenda(row.agenda);
+      if (!data || !Number.isInteger(row.version)) throw new Error('unexpected response');
+      lastSync = new Date();
+      syncMode = 'live';
+      if (force || row.version !== serverVersion) {
+        serverVersion = row.version;
+        live = data;
+        if (!editMode) { restoreActive(); renderAgenda(); }
+      }
+      renderSync();
+      return true;
+    } catch (e) {
+      syncMode = serverVersion === null ? 'builtin' : 'offline';
+      renderSync();
+      return false;
+    }
+  }
+
+  async function pollAgenda() {
+    if (document.hidden) return;
+    if (editMode) {
+      // Don't touch the draft; just let the editor know someone else saved.
+      try {
+        const rows = await sb('/rest/v1/ttp_agenda_dec2026?id=eq.1&select=version');
+        const v = Array.isArray(rows) && rows[0] ? rows[0].version : null;
+        if (Number.isInteger(v) && v !== baseVersion && !remoteNewer) { remoteNewer = true; refreshBar(); }
+      } catch (e) { /* try again next time */ }
+      return;
+    }
+    await loadAgenda();
+  }
+
+  // ── EDIT MODE ──
+  let editMode = false;
+  let editPasscode = null;        // held in memory only; never written to storage or the URL
+  let draft = null;
+  let baseVersion = null;         // the server version the draft started from
+  let dirty = false;
+  let saving = false;
+  let remoteNewer = false;
+  let conflictVersion = null;
+  let armed = null;               // 'restore' | 'cancel' while waiting for a second click
+  let armedTimer = null;
+  let edMessage = null;           // { text, kind }
+  let focusAfter = null;
+
+  function dayKey() { return currentDay === 1 ? 'day1' : 'day2'; }
+
+  function openPasscode() {
+    if (editMode) return;
+    const modal = document.getElementById('pwModal');
+    document.getElementById('pwInput').value = '';
+    document.getElementById('pwMsg').textContent = '';
+    modal.hidden = false;
+    document.getElementById('pwInput').focus();
+  }
+
+  function closePasscode() {
+    document.getElementById('pwModal').hidden = true;
+    document.getElementById('pwInput').value = '';
+  }
+
+  async function submitPasscode() {
+    const input = document.getElementById('pwInput');
+    const msg = document.getElementById('pwMsg');
+    const btn = document.getElementById('pwSubmit');
+    const pass = input.value;
+    if (!pass) { msg.textContent = 'Enter the passcode.'; return; }
+    btn.disabled = true;
+    msg.textContent = '';
+    try {
+      const ok = await sb('/rest/v1/rpc/verify_ttp_dec2026_edit', { method: 'POST', body: JSON.stringify({ p_passcode: pass }) });
+      if (ok !== true) { msg.textContent = 'That passcode wasn’t accepted.'; input.select(); return; }
+      // Start from the newest copy on the server.
+      const loaded = await loadAgenda();
+      if (!loaded) { msg.textContent = 'Couldn’t load the current agenda. Check the connection and try again.'; return; }
+      closePasscode();
+      enterEdit(pass);
+    } catch (e) {
+      msg.textContent = 'Couldn’t reach the server. Check the connection and try again.';
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  function enterEdit(pass) {
+    editPasscode = pass;
+    draft = clone(live);
+    baseVersion = serverVersion;
+    dirty = false; saving = false; remoteNewer = false; conflictVersion = null; armed = null; edMessage = null;
+    editMode = true;
+    document.body.classList.add('editing');
+    renderAgenda();
+    renderSync();
+  }
+
+  function exitEdit() {
+    editMode = false;
+    editPasscode = null;
+    draft = null; dirty = false; saving = false; remoteNewer = false; conflictVersion = null; armed = null; edMessage = null;
+    clearTimeout(armedTimer);
+    document.body.classList.remove('editing');
+    restoreActive();
+    renderAgenda();
+    renderSync();
+  }
+
+  function markDirty() {
+    dirty = true;
+    if (edMessage && edMessage.kind !== 'warn') { edMessage = null; refreshBar(); }
+  }
+
+  function validateDraft() {
+    for (const [k, label] of [['day1', 'Day 1'], ['day2', 'Day 2']]) {
+      const rows = draft[k];
+      if (rows.length < 1) return label + ' needs at least one row.';
+      for (let i = 0; i < rows.length; i++) {
+        if (!String(rows[i].time || '').trim()) return label + ', row ' + (i + 1) + ': a start time is required (for example 9:30 am, or Time TBD).';
+        if (!String(rows[i].topic || '').trim()) return label + ', row ' + (i + 1) + ': a topic is required.';
+      }
+    }
+    return null;
+  }
+
+  function cleanDraft() {
+    const out = {};
+    for (const k of ['day1', 'day2']) {
+      out[k] = draft[k].map((r) => {
+        const row = {
+          time: String(r.time || '').trim(),
+          end: String(r.end || '').trim(),
+          topic: String(r.topic || '').trim(),
+          presenter: String(r.presenter || '').trim(),
+          type: TYPES.includes(r.type) ? r.type : 'session',
+        };
+        const sub = String(r.sub || '').trim();
+        if (sub) row.sub = sub;
+        return row;
+      });
+    }
+    return out;
+  }
+
+  async function saveDraft() {
+    if (saving) return;
+    const problem = validateDraft();
+    if (problem) { edMessage = { text: problem, kind: 'err' }; renderEditor(); return; }
+    saving = true; edMessage = null; conflictVersion = null;
+    refreshBar(); renderSync();
+    const payload = cleanDraft();
+    try {
+      const res = await sb('/rest/v1/rpc/save_ttp_dec2026_agenda', {
+        method: 'POST',
+        body: JSON.stringify({ p_passcode: editPasscode, p_agenda: payload, p_expected_version: baseVersion }),
+      });
+      if (res && res.ok === true && Number.isInteger(res.version)) {
+        live = payload;
+        serverVersion = res.version;
+        lastSync = new Date();
+        syncMode = 'live';
+        exitEdit();
+        toast('Saved — the agenda is live for everyone (v' + res.version + ')');
+        return;
+      }
+      if (res && res.reason === 'stale' && Number.isInteger(res.version)) {
+        conflictVersion = res.version;
+        edMessage = { text: 'Someone else saved a newer agenda (v' + res.version + ') while you were editing.', kind: 'warn' };
+      } else {
+        edMessage = { text: 'The server didn’t accept that save. Nothing was changed.', kind: 'err' };
+      }
+    } catch (e) {
+      const m = String(e.message || '');
+      edMessage = {
+        text: /passcode/i.test(m) ? 'The passcode was rejected. Your edits are still here — cancel, then sign in again to save.' : (m && e.status ? 'Save failed: ' + m : 'Couldn’t reach the server. Your edits are still here — try Save again.'),
+        kind: 'err',
+      };
+    } finally {
+      saving = false;
+    }
+    if (editMode) { refreshBar('save'); renderSync(); }
+  }
+
+  function moveRow(i, delta) {
+    const rows = draft[dayKey()];
+    const j = i + delta;
+    if (j < 0 || j >= rows.length) return;
+    [rows[i], rows[j]] = [rows[j], rows[i]];
+    markDirty();
+    focusAfter = { i: j, act: delta < 0 ? 'up' : 'down' };
+    renderEditor();
+  }
+
+  function addRow(afterIndex) {
+    const rows = draft[dayKey()];
+    if (rows.length >= LIMITS.rows) return;
+    const at = afterIndex == null ? rows.length : afterIndex + 1;
+    rows.splice(at, 0, { time: '', end: '', topic: '', presenter: '', type: 'session' });
+    markDirty();
+    focusAfter = { i: at, field: 'time' };
+    renderEditor();
+  }
+
+  function deleteRow(i) {
+    const rows = draft[dayKey()];
+    if (rows.length <= 1) return;
+    rows.splice(i, 1);
+    markDirty();
+    renderEditor();
+  }
+
+  function arm(which) {
+    armed = which;
+    clearTimeout(armedTimer);
+    armedTimer = setTimeout(() => { armed = null; if (editMode) refreshBar(); }, 4000);
+    refreshBar(which);
+  }
+
+  function onEditorAction(act, i) {
+    switch (act) {
+      case 'up': return moveRow(i, -1);
+      case 'down': return moveRow(i, 1);
+      case 'add': return addRow(i);
+      case 'append': return addRow(null);
+      case 'del': return deleteRow(i);
+      case 'save': return saveDraft();
+      case 'cancel':
+        if (dirty && armed !== 'cancel') return arm('cancel');
+        return exitEdit();
+      case 'restore':
+        if (armed !== 'restore') return arm('restore');
+        draft = clone(BUILTIN); dirty = true; armed = null; clearTimeout(armedTimer);
+        edMessage = { text: 'Reset to the original agenda that came with the site. Click Save changes to publish it.', kind: 'ok' };
+        return renderEditor();
+      case 'overwrite':
+        baseVersion = conflictVersion; conflictVersion = null; remoteNewer = false; edMessage = null;
+        return saveDraft();
+      case 'discard':
+        return discardAndLoadLatest();
+    }
+  }
+
+  async function discardAndLoadLatest() {
+    const ok = await loadAgenda(true);  // take the server copy, whatever its version
+    if (!ok) {                          // couldn't load: stay in the editor with the draft intact
+      edMessage = { text: 'Couldn’t reach the server to load the latest agenda. Your edits are still here.', kind: 'err' };
+      refreshBar('discard'); renderSync();
+      return;
+    }
+    exitEdit();
+    toast('Loaded the latest agenda');
+  }
+
+  // The sticky bar (buttons + messages). It can be redrawn on its own so typing in a row is never interrupted.
+  function barHtml() {
+    let msgHtml = '';
+    if (edMessage || remoteNewer) {
+      const m = edMessage || { text: 'Someone else saved a newer agenda while you were editing. You’ll be asked how to combine when you save.', kind: 'warn' };
+      msgHtml = `<div class="ed-msg show ${esc(m.kind)}">${esc(m.text)}`;
+      if (conflictVersion !== null) {
+        msgHtml += `<br><button type="button" class="ed-btn danger" data-act="overwrite">Save mine over theirs</button><button type="button" class="ed-btn" data-act="discard">Discard mine, load theirs</button>`;
+      }
+      msgHtml += `</div>`;
+    }
+    return `<div class="ed-bar" id="edBar">
+      <div class="ed-bar-title">Editing the agenda · both days</div>
+      <div class="ed-bar-hint">Use the day buttons at the top to switch days. Nothing is shared until you click Save changes. Start and end times like “9:30 am” set the timer automatically; anything else (such as “Time TBD”) is fine.</div>
+      <div class="ed-bar-actions">
+        <button type="button" class="ed-btn primary" data-act="save"${saving ? ' disabled' : ''}>${saving ? 'Saving…' : 'Save changes'}</button>
+        <button type="button" class="ed-btn${armed === 'cancel' ? ' armed' : ''}" data-act="cancel"${saving ? ' disabled' : ''}>${armed === 'cancel' ? 'Discard edits? Click again' : 'Cancel'}</button>
+        <button type="button" class="ed-btn danger${armed === 'restore' ? ' armed' : ''}" data-act="restore"${saving ? ' disabled' : ''}>${armed === 'restore' ? 'Click again to confirm' : 'Restore original'}</button>
+      </div>
+      ${msgHtml}
+    </div>`;
+  }
+
+  function refreshBar(focusAct) {
+    const bar = document.getElementById('edBar');
+    if (!editMode || !bar) return;
+    bar.outerHTML = barHtml();
+    if (focusAct) {
+      const el = document.querySelector(`#edBar [data-act="${focusAct}"]`);
+      if (el && !el.disabled) el.focus();
+    }
+  }
+
+  function renderEditor() {
+    const panel = document.getElementById('agendaPanel');
+    const scroll = panel.scrollTop;
+    const key = dayKey();
+    const rows = draft[key];
+    const dateStr = currentDay === 1 ? 'Wednesday, December 2, 2026' : 'Thursday, December 3, 2026';
+
+    let html = barHtml() + `<div class="agenda-date">${dateStr}</div>`;
+
+    rows.forEach((r, i) => {
+      const opts = TYPES.map((t) => `<option value="${t}"${r.type === t ? ' selected' : ''}>${TYPE_LABELS[t]}</option>`).join('');
+      html += `<div class="ed-row t-${esc(r.type)}" data-i="${i}">
+        <div class="ed-line">
+          <label>Start<input data-f="time" maxlength="${LIMITS.time}" value="${esc(r.time)}" placeholder="9:30 am"></label>
+          <label>End<input data-f="end" maxlength="${LIMITS.end}" value="${esc(r.end)}" placeholder="10:00 am"></label>
+          <label>Type<select data-f="type">${opts}</select></label>
+          <div class="ed-actions">
+            <button type="button" data-act="up" title="Move up" aria-label="Move row ${i + 1} up"${i === 0 ? ' disabled' : ''}>▲</button>
+            <button type="button" data-act="down" title="Move down" aria-label="Move row ${i + 1} down"${i === rows.length - 1 ? ' disabled' : ''}>▼</button>
+            <button type="button" data-act="add" title="Add a row below" aria-label="Add a row below row ${i + 1}"${rows.length >= LIMITS.rows ? ' disabled' : ''}>＋</button>
+            <button type="button" data-act="del" title="Delete this row" aria-label="Delete row ${i + 1}"${rows.length <= 1 ? ' disabled' : ''}>✕</button>
+          </div>
+        </div>
+        <label>Topic<input data-f="topic" maxlength="${LIMITS.topic}" value="${esc(r.topic)}"></label>
+        <div class="ed-pair">
+          <label>Details (optional)<input data-f="sub" maxlength="${LIMITS.sub}" value="${esc(r.sub || '')}"></label>
+          <label>Presenter (optional)<input data-f="presenter" maxlength="${LIMITS.presenter}" value="${esc(r.presenter)}"></label>
+        </div>
+      </div>`;
+    });
+
+    html += `<div class="ed-foot"><button type="button" class="ed-btn" data-act="append"${rows.length >= LIMITS.rows ? ' disabled' : ''}>+ Add row at the end</button><span>${rows.length} of ${LIMITS.rows} rows</span></div>`;
+
+    panel.innerHTML = html;
+    panel.scrollTop = scroll;
+
+    if (focusAfter) {
+      const row = panel.querySelector(`.ed-row[data-i="${focusAfter.i}"]`);
+      const el = row && (focusAfter.field ? row.querySelector(`[data-f="${focusAfter.field}"]`) : row.querySelector(`[data-act="${focusAfter.act}"]`));
+      if (el && !el.disabled) el.focus();
+      focusAfter = null;
+    }
+  }
+
+  // Typing in the editor updates the draft without re-drawing (so the cursor stays put).
+  document.getElementById('agendaPanel').addEventListener('input', (e) => {
+    if (!editMode) return;
+    const t = e.target;
+    const f = t.dataset && t.dataset.f;
+    const rowEl = t.closest && t.closest('.ed-row');
+    if (!f || !rowEl) return;
+    const row = draft[dayKey()][Number(rowEl.dataset.i)];
+    if (!row) return;
+    row[f] = t.value;
+    markDirty();
+  });
+
+  document.getElementById('agendaPanel').addEventListener('change', (e) => {
+    if (!editMode) return;
+    const t = e.target;
+    if (t.dataset && t.dataset.f === 'type') {
+      const rowEl = t.closest('.ed-row');
+      const row = rowEl && draft[dayKey()][Number(rowEl.dataset.i)];
+      if (row) { row.type = t.value; markDirty(); renderEditor(); }
+    }
+  });
+
+  document.getElementById('agendaPanel').addEventListener('click', (e) => {
+    if (!editMode) return;
+    const b = e.target.closest && e.target.closest('button[data-act]');
+    if (!b || b.disabled) return;
+    const rowEl = b.closest('.ed-row');
+    onEditorAction(b.dataset.act, rowEl ? Number(rowEl.dataset.i) : null);
+  });
+
+  document.getElementById('btnEdit').addEventListener('click', openPasscode);
+  document.getElementById('pwCancel').addEventListener('click', closePasscode);
+  document.getElementById('pwSubmit').addEventListener('click', submitPasscode);
+  document.getElementById('pwInput').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') submitPasscode();
+    if (e.key === 'Escape') closePasscode();
+  });
+  document.getElementById('pwModal').addEventListener('click', (e) => { if (e.target.id === 'pwModal') closePasscode(); });
+
+  window.addEventListener('beforeunload', (e) => {
+    if (editMode && dirty) { e.preventDefault(); e.returnValue = ''; }
+  });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) pollAgenda(); });
+
   // ── INIT ──
   renderAgenda();
   updateTimerDisplay();
+  renderSync();
+  loadAgenda();
+  setInterval(pollAgenda, POLL_MS);
 </script>
 </body>
 </html>
