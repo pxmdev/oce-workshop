@@ -315,6 +315,34 @@
     color: var(--brand);
   }
 
+  .link-desc a, .part-sub a {
+    color: var(--brand);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .link-list {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .link-list .link-label {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    margin-bottom: -4px;
+  }
+
+  .group-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--text-secondary);
+    margin: 22px 0 10px;
+  }
+
   .verify-note {
     margin-top: 36px;
     padding: 14px 18px;
@@ -373,16 +401,19 @@
 <main class="content">
   <h1 class="page-heading">Workshop Resource Links</h1>
   <p class="page-subtitle">
-    Funding programs from the presentation, plus the technical assistance resources shared with Tribes under the FY 2026 Tribal Transit Program, grouped by topic.
+    Presentations and links shared during the December 2–3 workshop, the funding programs from the FTA presentation, and the technical assistance resources available to Tribes under the FY 2026 Tribal Transit Program, grouped by topic.
   </p>
 
   <nav class="jump" aria-label="Jump to a section">
     <a href="#notices">Funding Notices</a>
+    <a href="#presentations">Presentations</a>
     <a href="#funding">Funding Programs</a>
     <a href="#trams">TrAMS</a>
+    <a href="#ffr-mpr">FFR &amp; MPR</a>
+    <a href="#manuals">TTP Manuals</a>
     <a href="#safety">Safety Training</a>
     <a href="#drug-alcohol">Drug &amp; Alcohol</a>
-    <a href="#toolkit">Tribal Transit Toolkit</a>
+    <a href="#rtap">National RTAP</a>
   </nav>
 
   <!-- NOTIFICATIONS -->
@@ -400,6 +431,26 @@
       Sign up to receive email notifications when new <strong>Notices of Funding Opportunity (NOFOs)</strong> are published by FTA. This is the best way to stay informed about upcoming grant deadlines, application windows, and program announcements without having to check the FTA website manually. On that page, use the <strong>“Subscribe to email updates”</strong> link.
     </p>
     <a href="https://www.transit.dot.gov/funding/grants/notices" class="link-url" target="_blank" rel="noopener">transit.dot.gov/funding/grants/notices</a>
+  </div>
+
+  <!-- WORKSHOP PRESENTATIONS -->
+  <div class="section-header" id="presentations">
+    <span class="section-number">SLIDES</span>
+    <span class="section-title">Workshop Presentations</span>
+  </div>
+
+  <div class="link-card">
+    <div class="link-header">
+      <div class="link-title">
+        National RTAP: A Knowledge Repository for Tribal Transit Resources
+        <span class="usc">Dec 3</span>
+      </div>
+      <span class="link-tag tag-pdf">PDF</span>
+    </div>
+    <p class="link-desc">
+      Presented by <strong>Cara Marcus</strong>, Knowledge and Resource Manager, National RTAP. Walks through the Tribal Transit Toolkit, the Tribal Transit Topic Guide, templates, the Directory of Grant Writers, RTAPgo, and peer support. The links in the slides are clickable, and each one is also listed in the <a href="#rtap">National RTAP section</a> below.
+    </p>
+    <a href="files/National-RTAP-Tribal-Transit-Resources-Dec-3-2026.pdf" class="link-url" target="_blank" rel="noopener">National RTAP Tribal Transit Resources (PDF, 65 slides, 5.4 MB)</a>
   </div>
 
   <!-- PART 1: FUNDING -->
@@ -523,6 +574,34 @@
     <a href="https://www.youtube.com/watch?v=hTh4L3MmNqI" class="link-url" target="_blank" rel="noopener">youtube.com/watch?v=hTh4L3MmNqI</a>
   </div>
 
+  <!-- FFR & MPR -->
+  <div class="section-header" id="ffr-mpr">
+    <span class="section-number">FFR &amp; MPR</span>
+    <span class="section-title">Federal Financial &amp; Milestone Progress Reports</span>
+  </div>
+
+  <div class="link-card">
+    <div class="link-header">
+      <div class="link-title">Dear Colleague Letter: FFR and MPR Updates</div>
+      <span class="link-tag tag-pdf">PDF</span>
+    </div>
+    <p class="link-desc">
+      FTA’s December 2025 letter summarizing the current updates to <strong>Federal Financial Reports (FFRs)</strong> and <strong>Milestone Progress Reports (MPRs)</strong>, consistent with FTA Circular 5010.1F, Award Management Requirements.
+    </p>
+    <a href="https://www.transit.dot.gov/sites/fta.dot.gov/files/2025-12/Dear-Colleague%20Letter-Federal-Financial-Report-and-Milestone-Progress-Report-Updates.pdf" class="link-url" target="_blank" rel="noopener">transit.dot.gov/…/Dear-Colleague Letter-Federal-Financial-Report-and-Milestone-Progress-Report-Updates.pdf</a>
+  </div>
+
+  <div class="link-card">
+    <div class="link-header">
+      <div class="link-title">FFR &amp; MPR Post-Award Overview</div>
+      <span class="link-tag tag-pdf">PDF</span>
+    </div>
+    <p class="link-desc">
+      FTA presentation that walks through the <strong>FFR line by line</strong> and explains what a complete MPR should include. Some screens may differ from today’s TrAMS, so use it alongside the Dear Colleague letter above.
+    </p>
+    <a href="https://www.transit.dot.gov/sites/fta.dot.gov/files/2020-08/Region-IV-FFR-MPR-Post-Award-Overview-May-2019.pdf" class="link-url" target="_blank" rel="noopener">transit.dot.gov/…/Region-IV-FFR-MPR-Post-Award-Overview-May-2019.pdf</a>
+  </div>
+
   <div class="link-card">
     <div class="link-header">
       <div class="link-title">
@@ -535,6 +614,45 @@
       Video guide to completing the <strong>Federal Financial Report (FFR)</strong> in TrAMS.
     </p>
     <a href="https://www.youtube.com/watch?v=LtUwKrmLNLo" class="link-url" target="_blank" rel="noopener">youtube.com/watch?v=LtUwKrmLNLo</a>
+  </div>
+
+  <div class="link-card">
+    <div class="link-header">
+      <div class="link-title">TrAMS Guidance &amp; Training — Closeouts &amp; Reporting</div>
+      <span class="link-tag tag-hub">Resource Hub</span>
+    </div>
+    <p class="link-desc">
+      FTA’s TrAMS training page. The <strong>Closeouts &amp; Reporting (MPR/FFRs)</strong> section has the closeout presentation and webinar recordings, plus tip sheets on the initial FFR.
+    </p>
+    <a href="https://www.transit.dot.gov/funding/grantee-resources/teamtrams/trams-guidance-training" class="link-url" target="_blank" rel="noopener">transit.dot.gov/funding/grantee-resources/teamtrams/trams-guidance-training</a>
+  </div>
+
+  <!-- TTP MANUALS -->
+  <div class="section-header" id="manuals">
+    <span class="section-number">TTP</span>
+    <span class="section-title">Tribal Transit Program Manuals</span>
+  </div>
+
+  <div class="link-card">
+    <div class="link-header">
+      <div class="link-title">Tribal Transit Technical Assistance and Assessment Program Manual</div>
+      <span class="link-tag tag-training">Manual</span>
+    </div>
+    <p class="link-desc">
+      FTA’s Fiscal Year 2026 manual to help Tribes <strong>prepare for Tribal Transit Technical Assistance Assessments</strong>.
+    </p>
+    <a href="https://www.transit.dot.gov/funding/tribal-transit-technical-assistance-and-assessment-program-manual" class="link-url" target="_blank" rel="noopener">transit.dot.gov/funding/tribal-transit-technical-assistance-and-assessment-program-manual</a>
+  </div>
+
+  <div class="link-card">
+    <div class="link-header">
+      <div class="link-title">Tribal Transit Technical Assistance Assessment Guide</div>
+      <span class="link-tag tag-training">Guide</span>
+    </div>
+    <p class="link-desc">
+      The guide used by <strong>TTP recipients, FTA staff, and FTA contractors</strong> conducting the Assessments.
+    </p>
+    <a href="https://www.transit.dot.gov/funding/tribal-transit-technical-assistance-assessment-guide" class="link-url" target="_blank" rel="noopener">transit.dot.gov/funding/tribal-transit-technical-assistance-assessment-guide</a>
   </div>
 
   <!-- SAFETY TRAINING -->
@@ -594,20 +712,221 @@
   </div>
 
   <!-- NATIONAL RTAP -->
-  <div class="section-header" id="toolkit">
+  <div class="section-header" id="rtap">
     <span class="section-number">RTAP</span>
-    <span class="section-title">Tribal Transit Management</span>
+    <span class="section-title">National RTAP — Tribal Transit Resources</span>
+  </div>
+  <p class="part-sub">
+    Resources from the National RTAP presentation on December 3. National RTAP (the National Rural Transit Assistance Program) is funded by FTA and offers free training and technical assistance to rural and Tribal transit providers. Questions: <a href="mailto:info@nationalrtap.org">info@nationalrtap.org</a> or 888-589-6821.
+  </p>
+  <span id="toolkit"></span>
+
+  <div class="group-label">Start here</div>
+
+  <div class="link-card">
+    <div class="link-header">
+      <div class="link-title">Tribal Transit Toolkit</div>
+      <span class="link-tag tag-training">Toolkit</span>
+    </div>
+    <p class="link-desc">
+      The Tribal Transit section of the <strong>National RTAP Transit Manager’s Toolkit</strong>. Written for new Tribal transit managers, it covers planning, safety, compliance, administration and funding, and working with non-Tribal systems, with each page peer-reviewed by a Tribal transit manager.
+    </p>
+    <a href="https://www.nationalrtap.org/Toolkits/Transit-Managers-Toolkit/Tribal-Transit/Welcome" class="link-url" target="_blank" rel="noopener">nationalrtap.org/Toolkits/Transit-Managers-Toolkit/Tribal-Transit/Welcome</a>
   </div>
 
   <div class="link-card">
     <div class="link-header">
-      <div class="link-title">Tribal Transit Manager’s Toolkit</div>
-      <span class="link-tag tag-training">Toolkit</span>
+      <div class="link-title">Tribal Transit Topic Guide</div>
+      <span class="link-tag tag-hub">Resource Hub</span>
     </div>
     <p class="link-desc">
-      The Tribal Transit section of the <strong>National RTAP Transit Manager’s Toolkit</strong>. RTAP is the Rural Transit Assistance Program.
+      A curated, annually updated list of training and technical assistance for <strong>Tribal transit managers, operators, and riders</strong>, from National RTAP, FTA, and partners such as BIA, ANA, and the Intertribal Transportation Association.
     </p>
-    <a href="https://www.nationalrtap.org/Toolkits/Transit-Managers-Toolkit/Tribal-Transit/Welcome" class="link-url" target="_blank" rel="noopener">nationalrtap.org/Toolkits/Transit-Managers-Toolkit/Tribal-Transit/Welcome</a>
+    <a href="https://www.nationalrtap.org/Resource-Center/Topic-Guides/Tribal-Transit" class="link-url" target="_blank" rel="noopener">nationalrtap.org/Resource-Center/Topic-Guides/Tribal-Transit</a>
+  </div>
+
+  <div class="link-card">
+    <div class="link-header">
+      <div class="link-title">Tribal Transportation: Issues and Successful Models</div>
+      <span class="link-tag tag-pdf">Technical Brief</span>
+    </div>
+    <p class="link-desc">
+      National RTAP technical brief (2022) on <strong>Tribal sovereignty, funding, coordination, and economic development</strong>, with case studies from eight Tribal transit programs. On the record page, click the Full-Text PDF icon to download it.
+    </p>
+    <a href="https://nationalrtap.eos-intl.net/N94067/OPAC/Details/Record.aspx?BibCode=512022" class="link-url" target="_blank" rel="noopener">nationalrtap.eos-intl.net/N94067/OPAC/Details/Record.aspx?BibCode=512022</a>
+  </div>
+
+  <div class="link-card">
+    <div class="link-header">
+      <div class="link-title">Planning, Funding, Developing, Starting and Sustaining a Tribal Transit Program</div>
+      <span class="link-tag tag-pdf">PDF</span>
+    </div>
+    <p class="link-desc">
+      National RTAP guide (2020) covering a Tribal transit program from <strong>first planning steps through long-term sustainability</strong>.
+    </p>
+    <a href="https://irp.cdn-website.com/270961f6/files/uploaded/Planning_Funding_Developing_Starting_and_Sustaining_a_Tribal_Transit_System.pdf" class="link-url" target="_blank" rel="noopener">Planning_Funding_Developing_Starting_and_Sustaining_a_Tribal_Transit_System.pdf</a>
+  </div>
+
+  <div class="link-card">
+    <div class="link-header">
+      <div class="link-title">Recorded Sessions</div>
+      <span class="link-tag tag-video">Video</span>
+    </div>
+    <div class="link-list">
+      <span class="link-label">Introducing the Tribal Sections of the Transit Manager’s Toolkit (2024)</span>
+      <a href="https://youtu.be/sJRMsrdOZB0" class="link-url" target="_blank" rel="noopener">youtu.be/sJRMsrdOZB0</a>
+      <span class="link-label">FTA Rural and Tribal NTD Overview and Updates (2018)</span>
+      <a href="https://www.youtube.com/watch?v=EyxA9ST_luo&amp;t=63s" class="link-url" target="_blank" rel="noopener">youtube.com/watch?v=EyxA9ST_luo</a>
+      <span class="link-label">ADA Riders Guide and Policies for Tribal Transit Peer Call (2017)</span>
+      <a href="https://www.youtube.com/watch?v=8pHizRVCHGk" class="link-url" target="_blank" rel="noopener">youtube.com/watch?v=8pHizRVCHGk</a>
+    </div>
+  </div>
+
+  <div class="group-label">Featured in the Topic Guide</div>
+
+  <div class="link-card">
+    <div class="link-header">
+      <div class="link-title">Transportation Funding Opportunities for Tribal Nations</div>
+      <span class="link-tag tag-pdf">PDF</span>
+    </div>
+    <p class="link-desc">
+      Federal Highway Administration guide to <strong>federal transportation funding programs open to Tribes</strong>.
+    </p>
+    <a href="https://highways.dot.gov/sites/fhwa.dot.gov/files/docs/federal-lands/programs-tribal/36311/transportation_funding_opportunities_for_tribal_nations_1.pdf" class="link-url" target="_blank" rel="noopener">highways.dot.gov/…/transportation_funding_opportunities_for_tribal_nations_1.pdf</a>
+  </div>
+
+  <div class="link-card">
+    <div class="link-header">
+      <div class="link-title">Transportation Policy and Indigenous Ways of Knowing: What Counts as Evidence in Tribal Policy Contexts?</div>
+      <span class="link-tag tag-pdf">Article</span>
+    </div>
+    <p class="link-desc">
+      Article in the Hatfield Graduate Journal of Public Affairs (Portland State University, 2025) on <strong>evidence and Indigenous knowledge in Tribal transportation policy</strong>.
+    </p>
+    <a href="https://archives.pdx.edu/ds/psu/43702" class="link-url" target="_blank" rel="noopener">archives.pdx.edu/ds/psu/43702</a>
+  </div>
+
+  <div class="group-label">Templates &amp; tools</div>
+
+  <div class="link-card">
+    <div class="link-header">
+      <div class="link-title">Tribal Memorandum of Understanding (MOU) Template</div>
+      <span class="link-tag tag-tool">Template</span>
+    </div>
+    <p class="link-desc">
+      Sample MOU for a Tribe or Tribal transit system entering an agreement with a <strong>city or county government</strong>. Copy it into Word, add your logo or Tribal seal, and customize the items shown in red.
+    </p>
+    <a href="https://www.nationalrtap.org/Toolkits/Transit-Managers-Toolkit/Tribal-Transit/Tribal-Memorandum-of-Understanding-MOU-Template" class="link-url" target="_blank" rel="noopener">nationalrtap.org/…/Tribal-Memorandum-of-Understanding-MOU-Template</a>
+  </div>
+
+  <div class="link-card">
+    <div class="link-header">
+      <div class="link-title">Tribal Transportation 5311 Funding Resolution Template</div>
+      <span class="link-tag tag-tool">Template</span>
+    </div>
+    <p class="link-desc">
+      Sample <strong>Tribal resolution to apply for a Section 5311 Formula Grant for Rural Areas</strong>, or to continue an existing grant.
+    </p>
+    <a href="https://www.nationalrtap.org/Toolkits/Transit-Managers-Toolkit/Tribal-Transit/tribal-transportation-5311-funding-resolution-template" class="link-url" target="_blank" rel="noopener">nationalrtap.org/…/tribal-transportation-5311-funding-resolution-template</a>
+  </div>
+
+  <div class="link-card">
+    <div class="link-header">
+      <div class="link-title">Directory of Grant Writers</div>
+      <span class="link-tag tag-hub">Directory</span>
+    </div>
+    <p class="link-desc">
+      Grant writing consultants available for hire, <strong>including several who specialize in Tribal transit</strong>. Search by keyword or download the full list as a CSV. Listings are voluntary and not endorsed by National RTAP.
+    </p>
+    <a href="https://www.nationalrtap.org/Resource-Center/Directory-of-Grant-Writers" class="link-url" target="_blank" rel="noopener">nationalrtap.org/Resource-Center/Directory-of-Grant-Writers</a>
+  </div>
+
+  <div class="link-card">
+    <div class="link-header">
+      <div class="link-title">Rural and Tribal Transit Best Practices Compendium</div>
+      <span class="link-tag tag-hub">Interactive Map</span>
+    </div>
+    <p class="link-desc">
+      Interactive map of best practices from rural, territorial, and <strong>Tribal transit systems</strong>. To add your own, email <a href="mailto:info@nationalrtap.org">info@nationalrtap.org</a> or post it on the Padlet board.
+    </p>
+    <div class="link-list">
+      <a href="https://www.nationalrtap.org/Resources/Best-Practices-Compendium" class="link-url" target="_blank" rel="noopener">nationalrtap.org/Resources/Best-Practices-Compendium</a>
+      <a href="https://padlet.com/cmarcus17/state-rtap-best-practices-compendium-tw9xx2asj2p7ycva" class="link-url" target="_blank" rel="noopener">Submit a best practice (Padlet)</a>
+    </div>
+  </div>
+
+  <div class="group-label">Learning &amp; support</div>
+
+  <div class="link-card">
+    <div class="link-header">
+      <div class="link-title">Tribal Transit Technical Assistance and Peer Support</div>
+      <span class="link-tag tag-training">Assistance</span>
+    </div>
+    <p class="link-desc">
+      Free <strong>one-on-one technical assistance</strong> from National RTAP subject matter experts, and connections to an experienced peer through the Peer-to-Peer Network.
+    </p>
+    <a href="https://www.nationalrtap.org/Tribal-Transit/Tribal-Transit-Program" class="link-url" target="_blank" rel="noopener">nationalrtap.org/Tribal-Transit/Tribal-Transit-Program</a>
+  </div>
+
+  <div class="link-card">
+    <div class="link-header">
+      <div class="link-title">Resource Share — National RTAP Resource Library</div>
+      <span class="link-tag tag-hub">Library</span>
+    </div>
+    <p class="link-desc">
+      Free, full-text library with <strong>more than 200 resources on Tribal transit</strong>. Search for “Tribal” to see them.
+    </p>
+    <a href="https://nationalrtap.eos-intl.net/N94067/OPAC/Index.aspx" class="link-url" target="_blank" rel="noopener">nationalrtap.eos-intl.net/N94067/OPAC/Index.aspx</a>
+  </div>
+
+  <div class="link-card">
+    <div class="link-header">
+      <div class="link-title">eLearning: The Role of Tribal Mobility Liaisons</div>
+      <span class="link-tag tag-training">Course</span>
+    </div>
+    <p class="link-desc">
+      Free online course on the roles and responsibilities of <strong>Tribal Mobility Liaisons</strong>, with a certificate on completion. Sign in or create a free National RTAP eLearning account, then find the course under eLearning.
+    </p>
+    <a href="https://elearning.nationalrtap.org/" class="link-url" target="_blank" rel="noopener">elearning.nationalrtap.org</a>
+  </div>
+
+  <div class="link-card">
+    <div class="link-header">
+      <div class="link-title">RTAPgo Podcast</div>
+      <span class="link-tag tag-video">Podcast</span>
+    </div>
+    <p class="link-desc">
+      Real stories and practical strategies from transit managers, with <strong>edited transcripts</strong> for each episode. Includes “I Woke Up One Day and I Was a Transit Manager” with the transit manager of Big Woods Transit.
+    </p>
+    <div class="link-list">
+      <a href="https://www.nationalrtap.org/Training/RTAPgo" class="link-url" target="_blank" rel="noopener">nationalrtap.org/Training/RTAPgo</a>
+      <a href="https://www.facebook.com/RTAPgo/" class="link-url" target="_blank" rel="noopener">facebook.com/RTAPgo</a>
+    </div>
+  </div>
+
+  <div class="link-card">
+    <div class="link-header">
+      <div class="link-title">2025 National RTAP Technical Assistance Conference Presentations</div>
+      <span class="link-tag tag-pdf">Slides</span>
+    </div>
+    <p class="link-desc">
+      About 50 presentations from the 6th National RTAP Technical Assistance Conference in Austin. Click the <strong>Conference Presentation</strong> button on the page.
+    </p>
+    <a href="https://www.nationalrtap.org/News/Conference/2025-Austin" class="link-url" target="_blank" rel="noopener">nationalrtap.org/News/Conference/2025-Austin</a>
+  </div>
+
+  <div class="link-card">
+    <div class="link-header">
+      <div class="link-title">Peer Roundtables and Webinars</div>
+      <span class="link-tag tag-training">Events</span>
+    </div>
+    <p class="link-desc">
+      Register for upcoming National RTAP events, or find <strong>recordings, slides, and summaries</strong> of past ones. Next up: the Transit Manager Peer Roundtable on collaborating with partners for local match, <strong>December 15, 2026</strong>.
+    </p>
+    <div class="link-list">
+      <a href="https://www.nationalrtap.org/Training/Peer-Roundtables-and-Chats" class="link-url" target="_blank" rel="noopener">nationalrtap.org/Training/Peer-Roundtables-and-Chats</a>
+      <a href="https://www.nationalrtap.org/Training/Webinars" class="link-url" target="_blank" rel="noopener">nationalrtap.org/Training/Webinars</a>
+    </div>
   </div>
 </main>
 
