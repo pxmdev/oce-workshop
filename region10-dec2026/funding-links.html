@@ -5,386 +5,92 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Workshop Resource Links — FTA FY 2026 TTP Workshop, Region 10</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap');
 
   :root {
-    --bg-primary: #FFFFFF;
-    --bg-secondary: #F9FAFB;
-    --bg-tertiary: #F2F4F7;
-    --text-primary: #101828;
-    --text-secondary: #6B7280;
-    --text-inverse: #FFFFFF;
-    --border-primary: #E5E7EB;
-    --border-secondary: #D1D5DB;
-
+    --bg: #F9FAFB;
+    --surface: #FFFFFF;
+    --text: #101828;
+    --muted: #6B7280;
+    --faint: #9CA3AF;
+    --line: #E5E7EB;
     --brand: #1D4ED8;
-    --brand-dark: #1E40AF;
     --brand-soft: #EFF4FF;
-    --success: #059669;
-    --warning: #D97706;
-    --danger: #DC2626;
-    --purple: #7C3AED;
-
     --panel-dark: #101828;
-    --panel-muted: #9CA3AF;
     --panel-warm: #BFDBFE;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
 
   html, body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--bg-secondary);
-    color: var(--text-primary);
-    min-height: 100vh;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
     -webkit-font-smoothing: antialiased;
   }
 
-  /* ── HEADER ── */
   .header {
     background: var(--panel-dark);
-    color: var(--text-inverse);
+    color: #fff;
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 14px 32px;
     border-bottom: 2px solid var(--brand);
   }
+  .header-left { display: flex; align-items: center; gap: 14px; }
+  .header-logo { width: 8px; height: 28px; background: var(--brand); border-radius: 2px; }
+  .header h1 { font-size: 16px; font-weight: 600; letter-spacing: -0.2px; }
+  .header h1 span { color: var(--panel-warm); font-weight: 400; margin-left: 10px; font-size: 13px; }
+  .header-meta { font-size: 12px; color: var(--faint); }
 
-  .header-left {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
+  .content { max-width: 820px; margin: 0 auto; padding: 44px 32px 88px; }
 
-  .header-logo {
-    width: 8px;
-    height: 28px;
-    background: var(--brand);
-    border-radius: 2px;
-  }
+  .page-heading { font-size: 28px; font-weight: 700; letter-spacing: -0.5px; line-height: 1.2; margin-bottom: 10px; }
+  .page-subtitle { font-size: 15px; color: var(--muted); line-height: 1.55; max-width: 620px; margin-bottom: 20px; }
 
-  .header h1 {
-    font-size: 16px;
-    font-weight: 600;
-    letter-spacing: -0.2px;
-  }
+  .jump { display: flex; flex-wrap: wrap; gap: 4px 18px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+  .jump a { font-size: 13.5px; font-weight: 500; color: var(--brand); text-decoration: none; }
+  .jump a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-  .header h1 span {
-    color: var(--panel-warm);
-    font-weight: 400;
-    margin-left: 10px;
-    font-size: 13px;
-  }
+  section { margin-top: 44px; scroll-margin-top: 16px; }
+  h2 { font-size: 19px; font-weight: 700; letter-spacing: -0.3px; margin-bottom: 4px; }
+  .intro { font-size: 14px; color: var(--muted); line-height: 1.55; margin-bottom: 4px; }
+  .intro a { color: var(--brand); }
+  h3 { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin: 26px 0 8px; }
 
-  .header-meta {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    color: var(--panel-muted);
-    letter-spacing: 0.3px;
-  }
+  .list { list-style: none; margin-top: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  h3 + .list { margin-top: 0; }
+  .list li + li { border-top: 1px solid var(--line); }
+  .list a { display: flex; gap: 20px; align-items: baseline; padding: 14px 18px; text-decoration: none; color: inherit; transition: background 0.15s; }
+  .list a:hover { background: var(--brand-soft); }
+  .row-text { flex: 1; min-width: 0; }
+  .row-title { display: block; font-size: 15px; font-weight: 600; color: var(--brand); line-height: 1.4; }
+  .list a:hover .row-title { text-decoration: underline; text-underline-offset: 3px; }
+  .row-desc { display: block; font-size: 13.5px; color: var(--muted); line-height: 1.5; margin-top: 2px; }
+  .row-meta { flex-shrink: 0; font-size: 12px; color: var(--faint); white-space: nowrap; }
 
-  /* ── CONTENT ── */
-  .content {
-    max-width: 920px;
-    margin: 0 auto;
-    padding: 40px 32px 80px;
-  }
+  .featured a { padding: 18px 20px; }
+  .featured .row-title { font-size: 16px; }
+  .featured .row-meta { color: var(--brand); font-weight: 600; }
 
-  .page-title {
-    font-size: 11px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 1.8px;
-    color: var(--brand);
-    margin-bottom: 8px;
-  }
-
-  .page-heading {
-    font-size: 28px;
-    font-weight: 700;
-    color: var(--text-primary);
-    letter-spacing: -0.5px;
-    margin-bottom: 10px;
-    line-height: 1.2;
-  }
-
-  .page-subtitle {
-    font-size: 14px;
-    color: var(--text-secondary);
-    line-height: 1.55;
-    max-width: 680px;
-    margin-bottom: 32px;
-  }
-
-  .section-header {
-    display: flex;
-    align-items: baseline;
-    gap: 12px;
-    margin: 28px 0 14px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid var(--border-primary);
-  }
-
-  .section-number {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--brand);
-    background: var(--brand-soft);
-    padding: 3px 8px;
-    border-radius: 4px;
-    letter-spacing: 0.5px;
-  }
-
-  .section-title {
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--text-primary);
-  }
-
-  .link-card {
-    background: var(--bg-primary);
-    border: 1px solid var(--border-primary);
-    border-radius: 10px;
-    padding: 20px 22px;
-    margin-bottom: 12px;
-    transition: border-color 0.2s, box-shadow 0.2s;
-  }
-
-  .link-card:hover {
-    border-color: var(--brand);
-    box-shadow: 0 2px 12px rgba(29, 78, 216, 0.08);
-  }
-
-  .link-header {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 16px;
-    margin-bottom: 10px;
-  }
-
-  .link-title {
-    font-size: 16px;
-    font-weight: 600;
-    color: var(--text-primary);
-    line-height: 1.35;
-  }
-
-  .link-title .usc {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--text-secondary);
-    margin-left: 8px;
-    background: var(--bg-tertiary);
-    padding: 2px 7px;
-    border-radius: 4px;
-    white-space: nowrap;
-  }
-
-  .link-tag {
-    font-size: 10px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
-    padding: 3px 9px;
-    border-radius: 12px;
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-
-  .tag-formula {
-    background: #ECFDF5;
-    color: var(--success);
-  }
-
-  .tag-competitive {
-    background: #FFF7ED;
-    color: var(--warning);
-  }
-
-  .tag-hub {
-    background: #F5F3FF;
-    color: var(--purple);
-  }
-
-  .tag-training {
-    background: var(--brand-soft);
-    color: var(--brand);
-  }
-
-  .tag-video {
-    background: #FEF2F2;
-    color: var(--danger);
-  }
-
-  .tag-tool {
-    background: #ECFDF5;
-    color: var(--success);
-  }
-
-  .tag-pdf {
-    background: var(--bg-tertiary);
-    color: var(--text-secondary);
-  }
-
-  /* ── NAVIGATION + PARTS ── */
-  html { scroll-behavior: smooth; }
-
-  .jump {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: -12px 0 8px;
-  }
-
-  .jump a {
-    font-size: 12.5px;
-    font-weight: 500;
-    color: var(--brand);
-    text-decoration: none;
-    padding: 6px 12px;
-    background: var(--bg-primary);
-    border: 1px solid var(--border-primary);
-    border-radius: 999px;
-    transition: border-color 0.15s, background 0.15s;
-  }
-
-  .jump a:hover {
-    border-color: var(--brand);
-    background: var(--brand-soft);
-  }
-
-  .part-heading {
-    font-size: 20px;
-    font-weight: 700;
-    letter-spacing: -0.3px;
-    color: var(--text-primary);
-    margin: 44px 0 6px;
-    scroll-margin-top: 16px;
-  }
-
-  .part-sub {
-    font-size: 13.5px;
-    color: var(--text-secondary);
-    line-height: 1.55;
-    max-width: 680px;
-    margin-bottom: 4px;
-  }
-
-  .section-header { scroll-margin-top: 16px; }
-
-  .link-desc {
-    font-size: 13.5px;
-    color: var(--text-primary);
-    line-height: 1.6;
-    margin-bottom: 14px;
-  }
-
-  .link-desc strong {
-    font-weight: 600;
-    color: var(--text-primary);
-  }
-
-  .link-url {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    color: var(--brand);
-    text-decoration: none;
-    word-break: break-all;
-    padding: 6px 10px;
-    background: var(--brand-soft);
-    border-radius: 6px;
-    transition: background 0.15s;
-  }
-
-  .link-url:hover {
-    background: #DCE7FD;
-    text-decoration: underline;
-  }
-
-  .link-url::before {
-    content: '→';
-    font-family: 'DM Sans', sans-serif;
-    font-weight: 600;
-    color: var(--brand);
-  }
-
-  .link-desc a, .part-sub a {
-    color: var(--brand);
-    text-decoration: underline;
-    text-underline-offset: 2px;
-  }
-
-  .link-list {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-  }
-
-  .link-list .link-label {
-    font-size: 12.5px;
-    color: var(--text-secondary);
-    margin-bottom: -4px;
-  }
-
-  .group-label {
-    font-size: 11px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 1.2px;
-    color: var(--text-secondary);
-    margin: 22px 0 10px;
-  }
-
-  .verify-note {
-    margin-top: 36px;
-    padding: 14px 18px;
-    background: #FFFBEB;
-    border-left: 3px solid var(--warning);
-    border-radius: 4px;
-    font-size: 12.5px;
-    color: var(--text-primary);
-    line-height: 1.5;
-  }
-
-  .verify-note strong {
-    color: var(--warning);
-    font-weight: 600;
-  }
-
-  /* ── FOOTER ── */
-  .footer-bar {
-    background: var(--panel-dark);
-    color: var(--panel-muted);
-    font-size: 10px;
-    padding: 8px 32px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    letter-spacing: 0.4px;
-  }
+  .footer-bar { background: var(--panel-dark); color: var(--faint); font-size: 10px; padding: 8px 32px; display: flex; justify-content: space-between; letter-spacing: 0.4px; }
 
   @media (max-width: 680px) {
     .header { padding: 12px 20px; }
     .header h1 { font-size: 14px; }
     .header h1 span { display: block; margin-left: 0; margin-top: 2px; }
-    .content { padding: 24px 20px 60px; }
-    .page-heading { font-size: 22px; }
-    .link-header { flex-direction: column; gap: 8px; }
+    .content { padding: 28px 16px 64px; }
+    .page-heading { font-size: 23px; }
+    .list a { flex-direction: column; gap: 4px; padding: 13px 16px; }
     .footer-bar { flex-direction: column; gap: 4px; text-align: center; padding: 10px 20px; }
   }
 
   @media print {
     .jump { display: none; }
-    .link-card { break-inside: avoid; }
-    .section-header, .part-heading { break-after: avoid; }
+    .list li { break-inside: avoid; }
+    h2, h3 { break-after: avoid; }
   }
 </style>
 </head>
@@ -400,495 +106,216 @@
 
 <main class="content">
   <h1 class="page-heading">Workshop Resource Links</h1>
-  <p class="page-subtitle">
-    Presentations and links shared during the December 2–3 workshop, the funding programs from the FTA presentation, and the technical assistance resources available to Tribes under the FY 2026 Tribal Transit Program, grouped by topic.
-  </p>
-
+  <p class="page-subtitle">Presentations and links from the December 2–3 workshop, organized by topic.</p>
   <nav class="jump" aria-label="Jump to a section">
-    <a href="#notices">Funding Notices</a>
     <a href="#presentations">Presentations</a>
-    <a href="#funding">Funding Programs</a>
-    <a href="#trams">TrAMS</a>
-    <a href="#manuals">TTP Manuals</a>
-    <a href="#safety">Safety Training</a>
-    <a href="#drug-alcohol">Drug &amp; Alcohol</a>
+    <a href="#funding">Funding</a>
+    <a href="#grants">Grant Management</a>
+    <a href="#safety">Safety, Drug &amp; Alcohol</a>
     <a href="#rtap">National RTAP</a>
   </nav>
 
-  <!-- NOTIFICATIONS -->
-  <div class="section-header" id="notices">
-    <span class="section-number">NOTICES</span>
-    <span class="section-title">Stay Informed</span>
-  </div>
+  <section id="presentations">
+    <h2>Workshop Presentations</h2>
+    <ul class="list featured">
+      <li><a href="files/Holmes-TTP-Technical-Assistance-Overview-Dec-3-2026.pdf" target="_blank" rel="noopener">
+        <span class="row-text"><span class="row-title">FTA Tribal Transit and Technical Assistance Program: Overview and Key Topics</span><span class="row-desc">Holmes CPAs, Dec 3. The Technical Assistance Assessment process and the key topics in each of the ten review areas.</span></span>
+        <span class="row-meta">PDF · 29 slides</span>
+      </a></li>
+      <li><a href="files/National-RTAP-Tribal-Transit-Resources-Dec-3-2026.pdf" target="_blank" rel="noopener">
+        <span class="row-text"><span class="row-title">National RTAP: A Knowledge Repository for Tribal Transit Resources</span><span class="row-desc">Cara Marcus, National RTAP, Dec 3. Every link in the deck is also listed under National RTAP below.</span></span>
+        <span class="row-meta">PDF · 65 slides</span>
+      </a></li>
+    </ul>
+  </section>
 
-  <div class="link-card">
-    <div class="link-header">
-      <div class="link-title">FTA Funding Notices — Email Sign-Up</div>
-      <span class="link-tag tag-tool">Sign Up</span>
-    </div>
-    <p class="link-desc">
-      Sign up to receive email notifications when new <strong>Notices of Funding Opportunity (NOFOs)</strong> are published by FTA. This is the best way to stay informed about upcoming grant deadlines, application windows, and program announcements without having to check the FTA website manually. On that page, use the <strong>“Subscribe to email updates”</strong> link.
-    </p>
-    <a href="https://www.transit.dot.gov/funding/grants/notices" class="link-url" target="_blank" rel="noopener">transit.dot.gov/funding/grants/notices</a>
-  </div>
+  <section id="funding">
+    <h2>Funding Opportunities</h2>
+    <p class="intro">Programs from slides 12 and 13 of the FTA TTP presentation (Dec 2).</p>
+    <ul class="list">
+      <li><a href="https://www.transit.dot.gov/funding/grants/notices" target="_blank" rel="noopener">
+        <span class="row-text"><span class="row-title">FTA Funding Notices — Email Sign-Up</span><span class="row-desc">Get an email when FTA publishes a new Notice of Funding Opportunity. Use “Subscribe to email updates” on the page.</span></span>
+        <span class="row-meta">Sign up</span>
+      </a></li>
+      <li><a href="https://www.transit.dot.gov/rural-formula-grants-5311" target="_blank" rel="noopener">
+        <span class="row-text"><span class="row-title">Rural Areas Formula Program</span><span class="row-desc">Formula funds for transit in areas under 50,000 people; the Tribal Transit Program is a set-aside of this program.</span></span>
+        <span class="row-meta">§ 5311</span>
+      </a></li>
+      <li><a href="https://www.transit.dot.gov/funding/grants/enhanced-mobility-seniors-individuals-disabilities-section-5310" target="_blank" rel="noopener">
+        <span class="row-text"><span class="row-title">Enhanced Mobility of Seniors and Individuals with Disabilities</span><span class="row-desc">Formula funds for the transportation needs of older adults and people with disabilities.</span></span>
+        <span class="row-meta">§ 5310</span>
+      </a></li>
+      <li><a href="https://www.transit.dot.gov/bus-program" target="_blank" rel="noopener">
+        <span class="row-text"><span class="row-title">Bus and Bus Facilities Competitive Program</span><span class="row-desc">Competitive grants to buy, replace, or rehabilitate buses and build bus facilities. Tribes can apply directly.</span></span>
+        <span class="row-meta">§ 5339(b)</span>
+      </a></li>
+      <li><a href="https://www.transit.dot.gov/funding/grants/lowno" target="_blank" rel="noopener">
+        <span class="row-text"><span class="row-title">Low or No Emission (Low-No) Program</span><span class="row-desc">Competitive grants for zero- and low-emission buses and the facilities that support them.</span></span>
+        <span class="row-meta">§ 5339(c)</span>
+      </a></li>
+      <li><a href="https://www.transit.dot.gov/funding/tribal-entities#anchor2" target="_blank" rel="noopener">
+        <span class="row-text"><span class="row-title">FTA Funding Opportunities for Tribal Entities</span><span class="row-desc">FTA’s page of Tribal-eligible funding, opened at the “Other Funding” section.</span></span>
+        <span class="row-meta">Hub</span>
+      </a></li>
+    </ul>
+  </section>
 
-  <!-- WORKSHOP PRESENTATIONS -->
-  <div class="section-header" id="presentations">
-    <span class="section-number">SLIDES</span>
-    <span class="section-title">Workshop Presentations</span>
-  </div>
+  <section id="grants">
+    <h2>Grant Management &amp; Compliance</h2>
+    <h3>TrAMS</h3>
+    <ul class="list">
+      <li><a href="https://www.transit.dot.gov/funding/grantee-resources/teamtrams/transit-award-management-system-trams" target="_blank" rel="noopener">
+        <span class="row-text"><span class="row-title">TrAMS Training Resources</span><span class="row-desc">User roles, applications, budget revisions, and closeout amendments, plus the TrAMS Help Center.</span></span>
+        <span class="row-meta">Training</span>
+      </a></li>
+      <li><a href="https://www.youtube.com/watch?v=hTh4L3MmNqI" target="_blank" rel="noopener">
+        <span class="row-text"><span class="row-title">TrAMS Beginner Training</span><span class="row-desc">Video introduction for new TrAMS users.</span></span>
+        <span class="row-meta">Video</span>
+      </a></li>
+      <li><a href="https://www.youtube.com/watch?v=LtUwKrmLNLo" target="_blank" rel="noopener">
+        <span class="row-text"><span class="row-title">TrAMS Federal Financial Report Video Guide</span><span class="row-desc">How to complete the Federal Financial Report (FFR) in TrAMS.</span></span>
+        <span class="row-meta">Video</span>
+      </a></li>
+    </ul>
+    <h3>Manuals</h3>
+    <ul class="list">
+      <li><a href="https://www.transit.dot.gov/sites/fta.dot.gov/files/2026-07/FY26-TTP-Manual.pdf" target="_blank" rel="noopener">
+        <span class="row-text"><span class="row-title">FY 2026 Tribal Transit Technical Assistance and Assessments Program Manual</span><span class="row-desc">The full guide to the ten assessment areas, with a self-assessment. Referenced in the Holmes presentation.</span></span>
+        <span class="row-meta">PDF</span>
+      </a></li>
+      <li><a href="https://www.transit.dot.gov/sites/fta.dot.gov/files/2026-07/fta-best-practices-procurement-and-lessons-learned-manual-2026.pdf" target="_blank" rel="noopener">
+        <span class="row-text"><span class="row-title">Best Practices Procurement &amp; Lessons Learned Manual</span><span class="row-desc">FTA’s procurement manual (August 2026), recommended for writing procurement policies and procedures.</span></span>
+        <span class="row-meta">PDF</span>
+      </a></li>
+    </ul>
+  </section>
 
-  <div class="link-card">
-    <div class="link-header">
-      <div class="link-title">
-        National RTAP: A Knowledge Repository for Tribal Transit Resources
-        <span class="usc">Dec 3</span>
-      </div>
-      <span class="link-tag tag-pdf">PDF</span>
-    </div>
-    <p class="link-desc">
-      Presented by <strong>Cara Marcus</strong>, Knowledge and Resource Manager, National RTAP. Walks through the Tribal Transit Toolkit, the Tribal Transit Topic Guide, templates, the Directory of Grant Writers, RTAPgo, and peer support. The links in the slides are clickable, and each one is also listed in the <a href="#rtap">National RTAP section</a> below.
-    </p>
-    <a href="files/National-RTAP-Tribal-Transit-Resources-Dec-3-2026.pdf" class="link-url" target="_blank" rel="noopener">National RTAP Tribal Transit Resources (PDF, 65 slides, 5.4 MB)</a>
-  </div>
+  <section id="safety">
+    <h2>Safety, Drug &amp; Alcohol</h2>
+    <ul class="list">
+      <li><a href="https://www.transit.dot.gov/regulations-and-guidance/safety/safety-training" target="_blank" rel="noopener">
+        <span class="row-text"><span class="row-title">FTA Safety Training</span><span class="row-desc">FTA’s safety training page for transit agencies.</span></span>
+        <span class="row-meta">Training</span>
+      </a></li>
+      <li><a href="https://www.transportation.gov/sites/dot.gov/files/2026-09/TSI%20FY-27%20Transit%20Training%20Schedule%20v.1_083126-508.pdf" target="_blank" rel="noopener">
+        <span class="row-text"><span class="row-title">FY 2027 Transit Training Schedule</span><span class="row-desc">Version dated August 31, 2026. Check the Safety Training page for newer versions.</span></span>
+        <span class="row-meta">PDF</span>
+      </a></li>
+      <li><a href="https://www.transit.dot.gov/de-escalation-training#BTP" target="_blank" rel="noopener">
+        <span class="row-text"><span class="row-title">De-Escalation Training Resource Directory</span><span class="row-desc">FTA’s directory of de-escalation training resources.</span></span>
+        <span class="row-meta">Directory</span>
+      </a></li>
+      <li><a href="https://transit-safety.fta.dot.gov/DrugAndAlcohol/Tools/PolicyBuilder/CreatePolicy.aspx" target="_blank" rel="noopener">
+        <span class="row-text"><span class="row-title">Drug &amp; Alcohol Policy Builder</span><span class="row-desc">Online tool for building an FTA-compliant drug and alcohol testing policy.</span></span>
+        <span class="row-meta">Tool</span>
+      </a></li>
+      <li><a href="https://transit-safety.fta.dot.gov/DrugAndAlcohol/Tools/DrugAwarenessVideo/Default.aspx" target="_blank" rel="noopener">
+        <span class="row-text"><span class="row-title">Drug Abuse Awareness Video</span><span class="row-desc">Can be used to meet the 60-minute training requirement for covered employees.</span></span>
+        <span class="row-meta">Video</span>
+      </a></li>
+      <li><a href="https://transit-safety.fta.dot.gov/DrugAndAlcohol/tools/ReasonableSuspicionVideo/" target="_blank" rel="noopener">
+        <span class="row-text"><span class="row-title">Reasonable Suspicion Training Video</span><span class="row-desc">Can be used to meet the supervisor training requirement.</span></span>
+        <span class="row-meta">Video</span>
+      </a></li>
+    </ul>
+  </section>
 
-  <!-- PART 1: FUNDING -->
-  <h2 class="part-heading" id="funding">Other FTA Funding Opportunities for Tribes</h2>
-  <p class="part-sub">
-    Hyperlinks referenced on Slides 12 and 13 of the FTA TTP Presentation (12.02.2026), with a concise description of each program and the governing section of U.S. Code.
-  </p>
-
-  <!-- SLIDE 12 -->
-  <div class="section-header">
-    <span class="section-number">SLIDE 12</span>
-    <span class="section-title">Formula Programs</span>
-  </div>
-
-  <div class="link-card">
-    <div class="link-header">
-      <div class="link-title">
-        Rural Areas Formula Program
-        <span class="usc">49 U.S.C. § 5311</span>
-      </div>
-      <span class="link-tag tag-formula">Formula</span>
-    </div>
-    <p class="link-desc">
-      Formula funding apportioned to states for public transportation in <strong>areas with fewer than 50,000 people</strong>. Supports planning, capital, operating, and administrative costs for rural transit providers. Tribes typically participate as <strong>sub-recipients</strong> of their state DOT's 5311 program, though the separate Tribal Transit Program (Section 5311(c)) is a take-down from this same pot and flows directly to tribes.
-    </p>
-    <a href="https://www.transit.dot.gov/rural-formula-grants-5311" class="link-url" target="_blank" rel="noopener">transit.dot.gov/rural-formula-grants-5311</a>
-  </div>
-
-  <div class="link-card">
-    <div class="link-header">
-      <div class="link-title">
-        Enhanced Mobility of Seniors and Individuals with Disabilities
-        <span class="usc">49 U.S.C. § 5310</span>
-      </div>
-      <span class="link-tag tag-formula">Formula</span>
-    </div>
-    <p class="link-desc">
-      Formula funding to States and designated recipients to meet the transportation needs of <strong>older adults and people with disabilities</strong>.
-    </p>
-    <a href="https://www.transit.dot.gov/funding/grants/enhanced-mobility-seniors-individuals-disabilities-section-5310" class="link-url" target="_blank" rel="noopener">transit.dot.gov/funding/grants/enhanced-mobility-seniors-individuals-disabilities-section-5310</a>
-  </div>
-
-  <!-- SLIDE 13 -->
-  <div class="section-header">
-    <span class="section-number">SLIDE 13</span>
-    <span class="section-title">Competitive &amp; Discretionary Programs</span>
-  </div>
-
-  <div class="link-card">
-    <div class="link-header">
-      <div class="link-title">
-        Bus and Bus Facilities Competitive Program
-        <span class="usc">49 U.S.C. § 5339(b)</span>
-      </div>
-      <span class="link-tag tag-competitive">Competitive</span>
-    </div>
-    <p class="link-desc">
-      Discretionary, nationally competitive grant for capital projects to <strong>replace, rehabilitate, and purchase buses and related equipment</strong>, and to construct bus-related facilities (maintenance, storage, transfer). Awarded through periodic Notices of Funding Opportunity (NOFOs); tribes are eligible direct applicants. Funds can be combined with other FTA formula awards on the same project.
-    </p>
-    <a href="https://www.transit.dot.gov/bus-program" class="link-url" target="_blank" rel="noopener">transit.dot.gov/bus-program</a>
-  </div>
-
-  <div class="link-card">
-    <div class="link-header">
-      <div class="link-title">
-        Low or No Emission (Low-No) Program
-        <span class="usc">49 U.S.C. § 5339(c)</span>
-      </div>
-      <span class="link-tag tag-competitive">Competitive</span>
-    </div>
-    <p class="link-desc">
-      Competitive grant program funding the purchase or lease of <strong>zero-emission and low-emission transit buses</strong>, along with supporting facilities and infrastructure (charging, fueling, maintenance upgrades). Eligible technologies include battery-electric, hydrogen fuel cell, and hybrid. A required share of each award (currently <strong>5%</strong>) must go to workforce development and training.
-    </p>
-    <a href="https://www.transit.dot.gov/funding/grants/lowno" class="link-url" target="_blank" rel="noopener">transit.dot.gov/funding/grants/lowno</a>
-  </div>
-
-  <div class="link-card">
-    <div class="link-header">
-      <div class="link-title">
-        FTA Funding Opportunities for Tribal Entities — Other Funding
-      </div>
-      <span class="link-tag tag-hub">Resource Hub</span>
-    </div>
-    <p class="link-desc">
-      FTA's consolidated landing page for <strong>tribal-eligible funding programs</strong>. Aggregates active NOFOs, eligibility guidance, application timelines, and links to related discretionary opportunities beyond the Tribal Transit Program — including emergency relief, planning assistance, and cross-cutting competitive grants. The <code>#anchor2</code> deep-links to the "Other Funding" section of that page.
-    </p>
-    <a href="https://www.transit.dot.gov/funding/tribal-entities#anchor2" class="link-url" target="_blank" rel="noopener">transit.dot.gov/funding/tribal-entities#anchor2</a>
-  </div>
-
-  <!-- PART 2: TECHNICAL ASSISTANCE RESOURCES -->
-  <h2 class="part-heading">Technical Assistance Resources</h2>
-  <p class="part-sub">
-    Training, tools, and toolkits shared with Tribes under the FY 2026 Tribal Transit Program.
-  </p>
-
-  <!-- TRAMS -->
-  <div class="section-header" id="trams">
-    <span class="section-number">TRAMS</span>
-    <span class="section-title">Grant Management &amp; Reporting</span>
-  </div>
-
-  <div class="link-card">
-    <div class="link-header">
-      <div class="link-title">TrAMS Training Resources</div>
-      <span class="link-tag tag-training">Training</span>
-    </div>
-    <p class="link-desc">
-      FTA's page for the <strong>Transit Award Management System (TrAMS)</strong>, the web-based system where recipients apply for FTA funds and manage their awards. The training section covers <strong>user roles and user management, application development, budget revisions, and closeout amendments</strong>, plus a Help Center with quick links.
-    </p>
-    <a href="https://www.transit.dot.gov/funding/grantee-resources/teamtrams/transit-award-management-system-trams" class="link-url" target="_blank" rel="noopener">transit.dot.gov/funding/grantee-resources/teamtrams/transit-award-management-system-trams</a>
-  </div>
-
-  <div class="link-card">
-    <div class="link-header">
-      <div class="link-title">TrAMS Beginner Training</div>
-      <span class="link-tag tag-video">Video</span>
-    </div>
-    <p class="link-desc">
-      Beginner-level video training for new TrAMS users.
-    </p>
-    <a href="https://www.youtube.com/watch?v=hTh4L3MmNqI" class="link-url" target="_blank" rel="noopener">youtube.com/watch?v=hTh4L3MmNqI</a>
-  </div>
-
-  <div class="link-card">
-    <div class="link-header">
-      <div class="link-title">
-        TrAMS Federal Financial Report Video Guide
-        <span class="usc">FFR</span>
-      </div>
-      <span class="link-tag tag-video">Video</span>
-    </div>
-    <p class="link-desc">
-      Video guide to completing the <strong>Federal Financial Report (FFR)</strong> in TrAMS.
-    </p>
-    <a href="https://www.youtube.com/watch?v=LtUwKrmLNLo" class="link-url" target="_blank" rel="noopener">youtube.com/watch?v=LtUwKrmLNLo</a>
-  </div>
-
-
-  <!-- TTP MANUALS -->
-  <div class="section-header" id="manuals">
-    <span class="section-number">TTP</span>
-    <span class="section-title">Tribal Transit Program Manuals</span>
-  </div>
-
-  <div class="link-card">
-    <div class="link-header">
-      <div class="link-title">Tribal Transit Technical Assistance and Assessment Program Manual</div>
-      <span class="link-tag tag-training">Manual</span>
-    </div>
-    <p class="link-desc">
-      FTA’s Fiscal Year 2026 manual to help Tribes <strong>prepare for Tribal Transit Technical Assistance Assessments</strong>.
-    </p>
-    <a href="https://www.transit.dot.gov/funding/tribal-transit-technical-assistance-and-assessment-program-manual" class="link-url" target="_blank" rel="noopener">transit.dot.gov/funding/tribal-transit-technical-assistance-and-assessment-program-manual</a>
-  </div>
-
-  <div class="link-card">
-    <div class="link-header">
-      <div class="link-title">Tribal Transit Technical Assistance Assessment Guide</div>
-      <span class="link-tag tag-training">Guide</span>
-    </div>
-    <p class="link-desc">
-      The guide used by <strong>TTP recipients, FTA staff, and FTA contractors</strong> conducting the Assessments.
-    </p>
-    <a href="https://www.transit.dot.gov/funding/tribal-transit-technical-assistance-assessment-guide" class="link-url" target="_blank" rel="noopener">transit.dot.gov/funding/tribal-transit-technical-assistance-assessment-guide</a>
-  </div>
-
-  <!-- SAFETY TRAINING -->
-  <div class="section-header" id="safety">
-    <span class="section-number">SAFETY</span>
-    <span class="section-title">Safety Training</span>
-  </div>
-
-  <div class="link-card">
-    <div class="link-header">
-      <div class="link-title">FTA Safety Training</div>
-      <span class="link-tag tag-training">Training</span>
-    </div>
-    <p class="link-desc">
-      FTA's page on <strong>safety training</strong> for transit agencies.
-    </p>
-    <a href="https://www.transit.dot.gov/regulations-and-guidance/safety/safety-training" class="link-url" target="_blank" rel="noopener">transit.dot.gov/regulations-and-guidance/safety/safety-training</a>
-  </div>
-
-  <div class="link-card">
-    <div class="link-header">
-      <div class="link-title">De-Escalation Training Resource Directory</div>
-      <span class="link-tag tag-hub">Directory</span>
-    </div>
-    <p class="link-desc">
-      FTA's directory of <strong>de-escalation training resources</strong>.
-    </p>
-    <a href="https://www.transit.dot.gov/de-escalation-training#BTP" class="link-url" target="_blank" rel="noopener">transit.dot.gov/de-escalation-training</a>
-  </div>
-
-  <div class="link-card">
-    <div class="link-header">
-      <div class="link-title">FY 2027 Transit Training Schedule</div>
-      <span class="link-tag tag-pdf">PDF</span>
-    </div>
-    <p class="link-desc">
-      Transit safety training schedule for FY 2027, <strong>version dated August 31, 2026</strong>. A newer version may be posted later, so check the FTA Safety Training page above for updates.
-    </p>
-    <a href="https://www.transportation.gov/sites/dot.gov/files/2026-09/TSI%20FY-27%20Transit%20Training%20Schedule%20v.1_083126-508.pdf" class="link-url" target="_blank" rel="noopener">transportation.gov/sites/dot.gov/files/2026-09/TSI FY-27 Transit Training Schedule v.1_083126-508.pdf</a>
-  </div>
-
-  <!-- DRUG & ALCOHOL -->
-  <div class="section-header" id="drug-alcohol">
-    <span class="section-number">D&amp;A</span>
-    <span class="section-title">Drug &amp; Alcohol Program</span>
-  </div>
-
-  <div class="link-card">
-    <div class="link-header">
-      <div class="link-title">Drug &amp; Alcohol Policy Builder</div>
-      <span class="link-tag tag-tool">Tool</span>
-    </div>
-    <p class="link-desc">
-      Online tool from FTA for <strong>building a drug and alcohol policy</strong>.
-    </p>
-    <a href="https://transit-safety.fta.dot.gov/DrugAndAlcohol/Tools/PolicyBuilder/CreatePolicy.aspx" class="link-url" target="_blank" rel="noopener">transit-safety.fta.dot.gov/DrugAndAlcohol/Tools/PolicyBuilder/CreatePolicy.aspx</a>
-  </div>
-
-  <!-- NATIONAL RTAP -->
-  <div class="section-header" id="rtap">
-    <span class="section-number">RTAP</span>
-    <span class="section-title">National RTAP — Tribal Transit Resources</span>
-  </div>
-  <p class="part-sub">
-    Resources from the National RTAP presentation on December 3. National RTAP (the National Rural Transit Assistance Program) is funded by FTA and offers free training and technical assistance to rural and Tribal transit providers. Questions: <a href="mailto:info@nationalrtap.org">info@nationalrtap.org</a> or 888-589-6821.
-  </p>
-  <span id="toolkit"></span>
-
-  <div class="group-label">Start here</div>
-
-  <div class="link-card">
-    <div class="link-header">
-      <div class="link-title">Tribal Transit Toolkit</div>
-      <span class="link-tag tag-training">Toolkit</span>
-    </div>
-    <p class="link-desc">
-      The Tribal Transit section of the <strong>National RTAP Transit Manager’s Toolkit</strong>. Written for new Tribal transit managers, it covers planning, safety, compliance, administration and funding, and working with non-Tribal systems, with each page peer-reviewed by a Tribal transit manager.
-    </p>
-    <a href="https://www.nationalrtap.org/Toolkits/Transit-Managers-Toolkit/Tribal-Transit/Welcome" class="link-url" target="_blank" rel="noopener">nationalrtap.org/Toolkits/Transit-Managers-Toolkit/Tribal-Transit/Welcome</a>
-  </div>
-
-  <div class="link-card">
-    <div class="link-header">
-      <div class="link-title">Tribal Transit Topic Guide</div>
-      <span class="link-tag tag-hub">Resource Hub</span>
-    </div>
-    <p class="link-desc">
-      A curated, annually updated list of training and technical assistance for <strong>Tribal transit managers, operators, and riders</strong>, from National RTAP, FTA, and partners such as BIA, ANA, and the Intertribal Transportation Association.
-    </p>
-    <a href="https://www.nationalrtap.org/Resource-Center/Topic-Guides/Tribal-Transit" class="link-url" target="_blank" rel="noopener">nationalrtap.org/Resource-Center/Topic-Guides/Tribal-Transit</a>
-  </div>
-
-  <div class="link-card">
-    <div class="link-header">
-      <div class="link-title">Tribal Transportation: Issues and Successful Models</div>
-      <span class="link-tag tag-pdf">Technical Brief</span>
-    </div>
-    <p class="link-desc">
-      National RTAP technical brief (2022) on <strong>Tribal sovereignty, funding, coordination, and economic development</strong>, with case studies from eight Tribal transit programs. On the record page, click the Full-Text PDF icon to download it.
-    </p>
-    <a href="https://nationalrtap.eos-intl.net/N94067/OPAC/Details/Record.aspx?BibCode=512022" class="link-url" target="_blank" rel="noopener">nationalrtap.eos-intl.net/N94067/OPAC/Details/Record.aspx?BibCode=512022</a>
-  </div>
-
-  <div class="link-card">
-    <div class="link-header">
-      <div class="link-title">Planning, Funding, Developing, Starting and Sustaining a Tribal Transit Program</div>
-      <span class="link-tag tag-pdf">PDF</span>
-    </div>
-    <p class="link-desc">
-      National RTAP guide (2020) covering a Tribal transit program from <strong>first planning steps through long-term sustainability</strong>.
-    </p>
-    <a href="https://irp.cdn-website.com/270961f6/files/uploaded/Planning_Funding_Developing_Starting_and_Sustaining_a_Tribal_Transit_System.pdf" class="link-url" target="_blank" rel="noopener">Planning_Funding_Developing_Starting_and_Sustaining_a_Tribal_Transit_System.pdf</a>
-  </div>
-
-  <div class="link-card">
-    <div class="link-header">
-      <div class="link-title">Recorded Sessions</div>
-      <span class="link-tag tag-video">Video</span>
-    </div>
-    <div class="link-list">
-      <span class="link-label">Introducing the Tribal Sections of the Transit Manager’s Toolkit (2024)</span>
-      <a href="https://youtu.be/sJRMsrdOZB0" class="link-url" target="_blank" rel="noopener">youtu.be/sJRMsrdOZB0</a>
-      <span class="link-label">FTA Rural and Tribal NTD Overview and Updates (2018)</span>
-      <a href="https://www.youtube.com/watch?v=EyxA9ST_luo&amp;t=63s" class="link-url" target="_blank" rel="noopener">youtube.com/watch?v=EyxA9ST_luo</a>
-      <span class="link-label">ADA Riders Guide and Policies for Tribal Transit Peer Call (2017)</span>
-      <a href="https://www.youtube.com/watch?v=8pHizRVCHGk" class="link-url" target="_blank" rel="noopener">youtube.com/watch?v=8pHizRVCHGk</a>
-    </div>
-  </div>
-
-  <div class="group-label">Featured in the Topic Guide</div>
-
-  <div class="link-card">
-    <div class="link-header">
-      <div class="link-title">Transportation Funding Opportunities for Tribal Nations</div>
-      <span class="link-tag tag-pdf">PDF</span>
-    </div>
-    <p class="link-desc">
-      Federal Highway Administration guide to <strong>federal transportation funding programs open to Tribes</strong>.
-    </p>
-    <a href="https://highways.dot.gov/sites/fhwa.dot.gov/files/docs/federal-lands/programs-tribal/36311/transportation_funding_opportunities_for_tribal_nations_1.pdf" class="link-url" target="_blank" rel="noopener">highways.dot.gov/…/transportation_funding_opportunities_for_tribal_nations_1.pdf</a>
-  </div>
-
-  <div class="link-card">
-    <div class="link-header">
-      <div class="link-title">Transportation Policy and Indigenous Ways of Knowing: What Counts as Evidence in Tribal Policy Contexts?</div>
-      <span class="link-tag tag-pdf">Article</span>
-    </div>
-    <p class="link-desc">
-      Article in the Hatfield Graduate Journal of Public Affairs (Portland State University, 2025) on <strong>evidence and Indigenous knowledge in Tribal transportation policy</strong>.
-    </p>
-    <a href="https://archives.pdx.edu/ds/psu/43702" class="link-url" target="_blank" rel="noopener">archives.pdx.edu/ds/psu/43702</a>
-  </div>
-
-  <div class="group-label">Templates &amp; tools</div>
-
-  <div class="link-card">
-    <div class="link-header">
-      <div class="link-title">Tribal Memorandum of Understanding (MOU) Template</div>
-      <span class="link-tag tag-tool">Template</span>
-    </div>
-    <p class="link-desc">
-      Sample MOU for a Tribe or Tribal transit system entering an agreement with a <strong>city or county government</strong>. Copy it into Word, add your logo or Tribal seal, and customize the items shown in red.
-    </p>
-    <a href="https://www.nationalrtap.org/Toolkits/Transit-Managers-Toolkit/Tribal-Transit/Tribal-Memorandum-of-Understanding-MOU-Template" class="link-url" target="_blank" rel="noopener">nationalrtap.org/…/Tribal-Memorandum-of-Understanding-MOU-Template</a>
-  </div>
-
-  <div class="link-card">
-    <div class="link-header">
-      <div class="link-title">Tribal Transportation 5311 Funding Resolution Template</div>
-      <span class="link-tag tag-tool">Template</span>
-    </div>
-    <p class="link-desc">
-      Sample <strong>Tribal resolution to apply for a Section 5311 Formula Grant for Rural Areas</strong>, or to continue an existing grant.
-    </p>
-    <a href="https://www.nationalrtap.org/Toolkits/Transit-Managers-Toolkit/Tribal-Transit/tribal-transportation-5311-funding-resolution-template" class="link-url" target="_blank" rel="noopener">nationalrtap.org/…/tribal-transportation-5311-funding-resolution-template</a>
-  </div>
-
-  <div class="link-card">
-    <div class="link-header">
-      <div class="link-title">Directory of Grant Writers</div>
-      <span class="link-tag tag-hub">Directory</span>
-    </div>
-    <p class="link-desc">
-      Grant writing consultants available for hire, <strong>including several who specialize in Tribal transit</strong>. Search by keyword or download the full list as a CSV. Listings are voluntary and not endorsed by National RTAP.
-    </p>
-    <a href="https://www.nationalrtap.org/Resource-Center/Directory-of-Grant-Writers" class="link-url" target="_blank" rel="noopener">nationalrtap.org/Resource-Center/Directory-of-Grant-Writers</a>
-  </div>
-
-  <div class="link-card">
-    <div class="link-header">
-      <div class="link-title">Rural and Tribal Transit Best Practices Compendium</div>
-      <span class="link-tag tag-hub">Interactive Map</span>
-    </div>
-    <p class="link-desc">
-      Interactive map of best practices from rural, territorial, and <strong>Tribal transit systems</strong>. To add your own, email <a href="mailto:info@nationalrtap.org">info@nationalrtap.org</a> or post it on the Padlet board.
-    </p>
-    <div class="link-list">
-      <a href="https://www.nationalrtap.org/Resources/Best-Practices-Compendium" class="link-url" target="_blank" rel="noopener">nationalrtap.org/Resources/Best-Practices-Compendium</a>
-      <a href="https://padlet.com/cmarcus17/state-rtap-best-practices-compendium-tw9xx2asj2p7ycva" class="link-url" target="_blank" rel="noopener">Submit a best practice (Padlet)</a>
-    </div>
-  </div>
-
-  <div class="group-label">Learning &amp; support</div>
-
-  <div class="link-card">
-    <div class="link-header">
-      <div class="link-title">Tribal Transit Technical Assistance and Peer Support</div>
-      <span class="link-tag tag-training">Assistance</span>
-    </div>
-    <p class="link-desc">
-      Free <strong>one-on-one technical assistance</strong> from National RTAP subject matter experts, and connections to an experienced peer through the Peer-to-Peer Network.
-    </p>
-    <a href="https://www.nationalrtap.org/Tribal-Transit/Tribal-Transit-Program" class="link-url" target="_blank" rel="noopener">nationalrtap.org/Tribal-Transit/Tribal-Transit-Program</a>
-  </div>
-
-  <div class="link-card">
-    <div class="link-header">
-      <div class="link-title">Resource Share — National RTAP Resource Library</div>
-      <span class="link-tag tag-hub">Library</span>
-    </div>
-    <p class="link-desc">
-      Free, full-text library with <strong>more than 200 resources on Tribal transit</strong>. Search for “Tribal” to see them.
-    </p>
-    <a href="https://nationalrtap.eos-intl.net/N94067/OPAC/Index.aspx" class="link-url" target="_blank" rel="noopener">nationalrtap.eos-intl.net/N94067/OPAC/Index.aspx</a>
-  </div>
-
-  <div class="link-card">
-    <div class="link-header">
-      <div class="link-title">eLearning: The Role of Tribal Mobility Liaisons</div>
-      <span class="link-tag tag-training">Course</span>
-    </div>
-    <p class="link-desc">
-      Free online course on the roles and responsibilities of <strong>Tribal Mobility Liaisons</strong>, with a certificate on completion. Sign in or create a free National RTAP eLearning account, then find the course under eLearning.
-    </p>
-    <a href="https://elearning.nationalrtap.org/" class="link-url" target="_blank" rel="noopener">elearning.nationalrtap.org</a>
-  </div>
-
-  <div class="link-card">
-    <div class="link-header">
-      <div class="link-title">RTAPgo Podcast</div>
-      <span class="link-tag tag-video">Podcast</span>
-    </div>
-    <p class="link-desc">
-      Real stories and practical strategies from transit managers, with <strong>edited transcripts</strong> for each episode. Includes “I Woke Up One Day and I Was a Transit Manager” with the transit manager of Big Woods Transit.
-    </p>
-    <div class="link-list">
-      <a href="https://www.nationalrtap.org/Training/RTAPgo" class="link-url" target="_blank" rel="noopener">nationalrtap.org/Training/RTAPgo</a>
-      <a href="https://www.facebook.com/RTAPgo/" class="link-url" target="_blank" rel="noopener">facebook.com/RTAPgo</a>
-    </div>
-  </div>
-
-  <div class="link-card">
-    <div class="link-header">
-      <div class="link-title">2025 National RTAP Technical Assistance Conference Presentations</div>
-      <span class="link-tag tag-pdf">Slides</span>
-    </div>
-    <p class="link-desc">
-      About 50 presentations from the 6th National RTAP Technical Assistance Conference in Austin. Click the <strong>Conference Presentation</strong> button on the page.
-    </p>
-    <a href="https://www.nationalrtap.org/News/Conference/2025-Austin" class="link-url" target="_blank" rel="noopener">nationalrtap.org/News/Conference/2025-Austin</a>
-  </div>
-
-  <div class="link-card">
-    <div class="link-header">
-      <div class="link-title">Peer Roundtables and Webinars</div>
-      <span class="link-tag tag-training">Events</span>
-    </div>
-    <p class="link-desc">
-      Register for upcoming National RTAP events, or find <strong>recordings, slides, and summaries</strong> of past ones. Next up: the Transit Manager Peer Roundtable on collaborating with partners for local match, <strong>December 15, 2026</strong>.
-    </p>
-    <div class="link-list">
-      <a href="https://www.nationalrtap.org/Training/Peer-Roundtables-and-Chats" class="link-url" target="_blank" rel="noopener">nationalrtap.org/Training/Peer-Roundtables-and-Chats</a>
-      <a href="https://www.nationalrtap.org/Training/Webinars" class="link-url" target="_blank" rel="noopener">nationalrtap.org/Training/Webinars</a>
-    </div>
-  </div>
+  <section id="rtap">
+    <h2>National RTAP</h2>
+    <p class="intro">Free training and technical assistance for rural and Tribal transit, funded by FTA. Questions: <a href="mailto:info@nationalrtap.org">info@nationalrtap.org</a> or 888-589-6821.</p>
+    <h3>Guides &amp; toolkits</h3>
+    <ul class="list">
+      <li><a href="https://www.nationalrtap.org/Toolkits/Transit-Managers-Toolkit/Tribal-Transit/Welcome" target="_blank" rel="noopener">
+        <span class="row-text"><span class="row-title">Tribal Transit Toolkit</span><span class="row-desc">For new Tribal transit managers: planning, safety, compliance, administration, and funding.</span></span>
+        <span class="row-meta">Toolkit</span>
+      </a></li>
+      <li><a href="https://www.nationalrtap.org/Resource-Center/Topic-Guides/Tribal-Transit" target="_blank" rel="noopener">
+        <span class="row-text"><span class="row-title">Tribal Transit Topic Guide</span><span class="row-desc">Curated list of Tribal transit training and assistance from RTAP, FTA, BIA, and others.</span></span>
+        <span class="row-meta">Hub</span>
+      </a></li>
+      <li><a href="https://nationalrtap.eos-intl.net/N94067/OPAC/Details/Record.aspx?BibCode=512022" target="_blank" rel="noopener">
+        <span class="row-text"><span class="row-title">Tribal Transportation: Issues and Successful Models</span><span class="row-desc">2022 technical brief with case studies from eight Tribal programs. Use the Full-Text PDF icon to download.</span></span>
+        <span class="row-meta">Brief</span>
+      </a></li>
+      <li><a href="https://irp.cdn-website.com/270961f6/files/uploaded/Planning_Funding_Developing_Starting_and_Sustaining_a_Tribal_Transit_System.pdf" target="_blank" rel="noopener">
+        <span class="row-text"><span class="row-title">Planning, Funding, Developing, Starting and Sustaining a Tribal Transit Program</span><span class="row-desc">2020 guide covering a program from first planning steps to long-term sustainability.</span></span>
+        <span class="row-meta">PDF</span>
+      </a></li>
+      <li><a href="https://highways.dot.gov/sites/fhwa.dot.gov/files/docs/federal-lands/programs-tribal/36311/transportation_funding_opportunities_for_tribal_nations_1.pdf" target="_blank" rel="noopener">
+        <span class="row-text"><span class="row-title">Transportation Funding Opportunities for Tribal Nations</span><span class="row-desc">FHWA guide to federal transportation funding open to Tribes.</span></span>
+        <span class="row-meta">PDF</span>
+      </a></li>
+      <li><a href="https://archives.pdx.edu/ds/psu/43702" target="_blank" rel="noopener">
+        <span class="row-text"><span class="row-title">Transportation Policy and Indigenous Ways of Knowing</span><span class="row-desc">Article on evidence and Indigenous knowledge in Tribal transportation policy (Portland State, 2025).</span></span>
+        <span class="row-meta">Article</span>
+      </a></li>
+    </ul>
+    <h3>Templates &amp; tools</h3>
+    <ul class="list">
+      <li><a href="https://www.nationalrtap.org/Toolkits/Transit-Managers-Toolkit/Tribal-Transit/Tribal-Memorandum-of-Understanding-MOU-Template" target="_blank" rel="noopener">
+        <span class="row-text"><span class="row-title">Tribal Memorandum of Understanding (MOU) Template</span><span class="row-desc">Sample MOU between a Tribe and a city or county government.</span></span>
+        <span class="row-meta">Template</span>
+      </a></li>
+      <li><a href="https://www.nationalrtap.org/Toolkits/Transit-Managers-Toolkit/Tribal-Transit/tribal-transportation-5311-funding-resolution-template" target="_blank" rel="noopener">
+        <span class="row-text"><span class="row-title">Tribal Transportation 5311 Funding Resolution Template</span><span class="row-desc">Sample Tribal resolution to apply for, or continue, a Section 5311 grant.</span></span>
+        <span class="row-meta">Template</span>
+      </a></li>
+      <li><a href="https://www.nationalrtap.org/Resource-Center/Directory-of-Grant-Writers" target="_blank" rel="noopener">
+        <span class="row-text"><span class="row-title">Directory of Grant Writers</span><span class="row-desc">Grant writing consultants for hire, including Tribal transit specialists. Not endorsed by RTAP.</span></span>
+        <span class="row-meta">Directory</span>
+      </a></li>
+      <li><a href="https://www.nationalrtap.org/Resources/Best-Practices-Compendium" target="_blank" rel="noopener">
+        <span class="row-text"><span class="row-title">Rural and Tribal Transit Best Practices Compendium</span><span class="row-desc">Interactive map of best practices. Share your own by emailing info@nationalrtap.org.</span></span>
+        <span class="row-meta">Map</span>
+      </a></li>
+    </ul>
+    <h3>Training &amp; support</h3>
+    <ul class="list">
+      <li><a href="https://www.nationalrtap.org/Tribal-Transit/Tribal-Transit-Program" target="_blank" rel="noopener">
+        <span class="row-text"><span class="row-title">Tribal Transit Technical Assistance and Peer Support</span><span class="row-desc">Free one-on-one help from RTAP experts and connections to an experienced peer.</span></span>
+        <span class="row-meta">Assistance</span>
+      </a></li>
+      <li><a href="https://nationalrtap.eos-intl.net/N94067/OPAC/Index.aspx" target="_blank" rel="noopener">
+        <span class="row-text"><span class="row-title">Resource Share Library</span><span class="row-desc">Free full-text library with 200+ Tribal transit resources. Search “Tribal”.</span></span>
+        <span class="row-meta">Library</span>
+      </a></li>
+      <li><a href="https://elearning.nationalrtap.org/" target="_blank" rel="noopener">
+        <span class="row-text"><span class="row-title">eLearning: The Role of Tribal Mobility Liaisons</span><span class="row-desc">Free online course with a certificate. Create a free eLearning account to start.</span></span>
+        <span class="row-meta">Course</span>
+      </a></li>
+      <li><a href="https://www.nationalrtap.org/Training/RTAPgo" target="_blank" rel="noopener">
+        <span class="row-text"><span class="row-title">RTAPgo Podcast</span><span class="row-desc">Stories and strategies from transit managers, with transcripts.</span></span>
+        <span class="row-meta">Podcast</span>
+      </a></li>
+      <li><a href="https://www.nationalrtap.org/Training/Peer-Roundtables-and-Chats" target="_blank" rel="noopener">
+        <span class="row-text"><span class="row-title">Peer Roundtables</span><span class="row-desc">Upcoming roundtables plus recordings of past ones. Next: local match partnerships, Dec 15, 2026.</span></span>
+        <span class="row-meta">Events</span>
+      </a></li>
+      <li><a href="https://www.nationalrtap.org/Training/Webinars" target="_blank" rel="noopener">
+        <span class="row-text"><span class="row-title">Webinars</span><span class="row-desc">Upcoming webinars plus recordings and slides from past ones.</span></span>
+        <span class="row-meta">Events</span>
+      </a></li>
+      <li><a href="https://www.nationalrtap.org/News/Conference/2025-Austin" target="_blank" rel="noopener">
+        <span class="row-text"><span class="row-title">2025 Technical Assistance Conference Presentations</span><span class="row-desc">About 50 presentations from the Austin conference.</span></span>
+        <span class="row-meta">Slides</span>
+      </a></li>
+    </ul>
+    <h3>Recorded sessions</h3>
+    <ul class="list">
+      <li><a href="https://youtu.be/sJRMsrdOZB0" target="_blank" rel="noopener">
+        <span class="row-text"><span class="row-title">Introducing the Tribal Sections of the Transit Manager’s Toolkit</span><span class="row-desc">2024 webinar walking through the Tribal Transit Toolkit.</span></span>
+        <span class="row-meta">Video</span>
+      </a></li>
+      <li><a href="https://www.youtube.com/watch?v=EyxA9ST_luo&amp;t=63s" target="_blank" rel="noopener">
+        <span class="row-text"><span class="row-title">FTA Rural and Tribal NTD Overview and Updates</span><span class="row-desc">2018 session on National Transit Database reporting for rural and Tribal systems.</span></span>
+        <span class="row-meta">Video</span>
+      </a></li>
+      <li><a href="https://www.youtube.com/watch?v=8pHizRVCHGk" target="_blank" rel="noopener">
+        <span class="row-text"><span class="row-title">ADA Riders Guide and Policies for Tribal Transit</span><span class="row-desc">2017 peer call on ADA rider guides and policies.</span></span>
+        <span class="row-meta">Video</span>
+      </a></li>
+    </ul>
+  </section>
 </main>
 
 <div class="footer-bar">
